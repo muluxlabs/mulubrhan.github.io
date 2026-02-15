@@ -1,0 +1,152 @@
+import { NextResponse } from "next/server"
+
+const WEB3FORMS_URL = "https://api.web3forms.com/submit"
+const RESEND_URL = "https://api.resend.com/emails"
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json()
+    const { name, email, message } = body
+
+    if (!name?.trim() || !email?.trim() || !message?.trim()) {
+      return NextResponse.json({ success: false, message: "All fields are required." }, { status: 400 })
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ success: false, message: "Invalid email address." }, { status: 400 })
+    }
+
+    // ── Step 1: Send admin notification via Web3Forms ──
+    const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+    if (!web3formsKey) {
+      return NextResponse.json(
+        { success: false, message: "Contact form is not configured. Please try again later." },
+        { status: 500 },
+      )
+    }
+
+    const formData = new FormData()
+    formData.append("access_key", web3formsKey)
+    formData.append("subject", `New Portfolio Contact from ${name.trim()}`)
+    formData.append("from_name", "MuluxLabs Portfolio")
+    formData.append("name", name.trim())
+    formData.append("email", email.trim())
+    formData.append("message", message.trim())
+
+    const adminRes = await fetch(WEB3FORMS_URL, { method: "POST", body: formData })
+    const adminData = await adminRes.json()
+
+    if (!adminRes.ok || !adminData.success) {
+      return NextResponse.json(
+        { success: false, message: "Failed to send message. Please try again." },
+        { status: 500 },
+      )
+    }
+
+    // ── Step 2: Send confirmation email to client via Resend ──
+    const resendKey = process.env.RESEND_API_KEY
+    if (resendKey) {
+      try {
+        await fetch(RESEND_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: "MuluxLabs <onboarding@resend.dev>",
+            to: [email.trim()],
+            subject: "Thank you for contacting MuluxLabs",
+            html: buildConfirmationEmail(name.trim(), message.trim()),
+          }),
+        })
+      } catch {
+        // Client confirmation is non-critical -- admin already received the message
+      }
+    }
+
+    return NextResponse.json({ success: true, message: "Message sent successfully!" })
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "An unexpected error occurred. Please try again later." },
+      { status: 500 },
+    )
+  }
+}
+
+function buildConfirmationEmail(name: string, message: string): string {
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body style="margin:0;padding:0;background-color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#0f172a;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#1e293b;border-radius:16px;overflow:hidden;border:1px solid #334155;">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#3b82f6,#06b6d4);padding:32px 40px;text-align:center;">
+              <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:600;letter-spacing:0.5px;">MuluxLabs</h1>
+              <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">Software Engineering &amp; Digital Solutions</p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:40px;">
+              <h2 style="margin:0 0 16px;color:#f1f5f9;font-size:20px;font-weight:600;">Hello ${name},</h2>
+              <p style="margin:0 0 20px;color:#94a3b8;font-size:15px;line-height:1.6;">
+                Thank you for reaching out. Your message has been received successfully and I appreciate you taking the time to contact me.
+              </p>
+              <p style="margin:0 0 24px;color:#94a3b8;font-size:15px;line-height:1.6;">
+                I will review your message carefully and get back to you within <strong style="color:#f1f5f9;">1&ndash;2 working days</strong>.
+              </p>
+
+              <!-- Message recap -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#0f172a;border-radius:12px;border:1px solid #334155;">
+                <tr>
+                  <td style="padding:24px;">
+                    <p style="margin:0 0 8px;color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Your Message</p>
+                    <p style="margin:0;color:#cbd5e1;font-size:14px;line-height:1.6;white-space:pre-wrap;">${message}</p>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:24px 0 0;color:#94a3b8;font-size:14px;line-height:1.6;">
+                If your matter is urgent, feel free to reach me directly on
+                <a href="https://www.linkedin.com/in/mulubrhan-legesse/" style="color:#3b82f6;text-decoration:none;">LinkedIn</a>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:24px 40px;border-top:1px solid #334155;text-align:center;">
+              <p style="margin:0 0 8px;color:#64748b;font-size:13px;">Best regards,</p>
+              <p style="margin:0 0 16px;color:#f1f5f9;font-size:15px;font-weight:600;">Mulubrhan Legesse</p>
+              <p style="margin:0;color:#475569;font-size:12px;">
+                <a href="https://github.com/muluxlabs" style="color:#3b82f6;text-decoration:none;margin:0 8px;">GitHub</a>
+                &middot;
+                <a href="https://www.linkedin.com/in/mulubrhan-legesse/" style="color:#3b82f6;text-decoration:none;margin:0 8px;">LinkedIn</a>
+                &middot;
+                <a href="mailto:legesse.mulubrhan@gmail.com" style="color:#3b82f6;text-decoration:none;margin:0 8px;">Email</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <p style="margin:24px 0 0;color:#475569;font-size:11px;text-align:center;">
+          This is an automated confirmation. Please do not reply to this email.
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+}

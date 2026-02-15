@@ -13,8 +13,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 type FormStatus = "idle" | "submitting" | "success" | "error"
 
-const WEB3FORMS_URL = "https://api.web3forms.com/submit"
-
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
@@ -100,24 +98,21 @@ export default function Contact() {
     setErrorMsg("")
 
     try {
-      // Submit directly to Web3Forms -- the access key is public by design
-      const formData = new FormData()
-      formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "")
-      formData.append("subject", `New Portfolio Contact from ${name.trim()}`)
-      formData.append("from_name", "MuluxLabs Portfolio")
-      formData.append("name", name.trim())
-      formData.append("email", email.trim())
-      formData.append("message", message.trim())
-
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
       })
 
       const data = await response.json()
 
-      if (response.ok && data.success) {
+      if (data.success) {
         setStatus("success")
+        gsap.to(".submit-btn", { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 })
       } else {
         setErrorMsg(data.message || "Failed to send message. Please try again.")
         setStatus("error")
