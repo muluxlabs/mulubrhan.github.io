@@ -46,9 +46,10 @@ export async function POST(request: Request) {
 
     // ── Step 2: Send confirmation email to client via Resend ──
     const resendKey = process.env.RESEND_API_KEY
+    let confirmationSent = false
     if (resendKey) {
       try {
-        await fetch(RESEND_URL, {
+        const resendRes = await fetch(RESEND_URL, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${resendKey}`,
@@ -61,12 +62,24 @@ export async function POST(request: Request) {
             html: buildConfirmationEmail(name.trim(), message.trim()),
           }),
         })
-      } catch {
+        const resendData = await resendRes.json()
+        console.log("[v0] Resend response status:", resendRes.status, "data:", JSON.stringify(resendData))
+        confirmationSent = resendRes.ok
+      } catch (err) {
+        console.log("[v0] Resend error:", err)
         // Client confirmation is non-critical -- admin already received the message
       }
+    } else {
+      console.log("[v0] RESEND_API_KEY not set, skipping client confirmation")
     }
 
-    return NextResponse.json({ success: true, message: "Message sent successfully!" })
+    return NextResponse.json({
+      success: true,
+      confirmationSent,
+      message: confirmationSent
+        ? "Message sent successfully! A confirmation email has been sent to your inbox."
+        : "Message sent successfully! We will get back to you within 1-2 working days.",
+    })
   } catch {
     return NextResponse.json(
       { success: false, message: "An unexpected error occurred. Please try again later." },
