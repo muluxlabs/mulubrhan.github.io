@@ -1,16 +1,137 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useCallback } from "react"
 import { gsap } from "gsap"
 import { Button } from "@/components/ui/button"
 import { Code, ArrowDown } from "lucide-react"
 
+interface Particle {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  radius: number
+  opacity: number
+}
+
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLParagraphElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
-  const orbsRef = useRef<HTMLDivElement>(null)
+  const animFrameRef = useRef<number>(0)
+  const mouseRef = useRef({ x: -1000, y: -1000 })
+  const particlesRef = useRef<Particle[]>([])
+
+  const initParticles = useCallback((w: number, h: number) => {
+    const count = Math.min(Math.floor((w * h) / 12000), 100)
+    const particles: Particle[] = []
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 2 + 1,
+        opacity: Math.random() * 0.5 + 0.2,
+      })
+    }
+    particlesRef.current = particles
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const resize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+      initParticles(canvas.width, canvas.height)
+    }
+
+    resize()
+    window.addEventListener("resize", resize)
+
+    const handleMouse = (e: MouseEvent) => {
+      mouseRef.current = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener("mousemove", handleMouse)
+
+    const draw = () => {
+      const w = canvas.width
+      const h = canvas.height
+      const particles = particlesRef.current
+      const mouse = mouseRef.current
+
+      ctx.clearRect(0, 0, w, h)
+
+      // Update & draw particles
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]
+
+        // Mouse repel
+        const dx = p.x - mouse.x
+        const dy = p.y - mouse.y
+        const dist = Math.sqrt(dx * dx + dy * dy)
+        if (dist < 150) {
+          const force = (150 - dist) / 150
+          p.vx += (dx / dist) * force * 0.3
+          p.vy += (dy / dist) * force * 0.3
+        }
+
+        // Damping
+        p.vx *= 0.99
+        p.vy *= 0.99
+
+        p.x += p.vx
+        p.y += p.vy
+
+        // Wrap edges
+        if (p.x < 0) p.x = w
+        if (p.x > w) p.x = 0
+        if (p.y < 0) p.y = h
+        if (p.y > h) p.y = 0
+
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(59, 130, 246, ${p.opacity})`
+        ctx.fill()
+      }
+
+      // Draw connections
+      const maxDist = 130
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x
+          const dy = particles[i].y - particles[j].y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.15
+            ctx.beginPath()
+            ctx.moveTo(particles[i].x, particles[i].y)
+            ctx.lineTo(particles[j].x, particles[j].y)
+            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`
+            ctx.lineWidth = 0.6
+            ctx.stroke()
+          }
+        }
+      }
+
+      animFrameRef.current = requestAnimationFrame(draw)
+    }
+
+    draw()
+
+    return () => {
+      window.removeEventListener("resize", resize)
+      window.removeEventListener("mousemove", handleMouse)
+      cancelAnimationFrame(animFrameRef.current)
+    }
+  }, [initParticles])
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 2.2 })
@@ -35,18 +156,6 @@ export default function Hero() {
       "-=0.4",
     )
 
-    // Animate orbs
-    if (orbsRef.current) {
-      gsap.to(orbsRef.current.querySelectorAll(".hero-orb"), {
-        y: -30,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: { each: 0.8 },
-      })
-    }
-
     return () => {
       tl.kill()
     }
@@ -58,18 +167,19 @@ export default function Hero() {
       ref={heroRef}
       className="relative h-screen flex items-center justify-center px-6 overflow-hidden"
     >
-      {/* Lightweight CSS animated background instead of Spline */}
-      <div ref={orbsRef} className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="hero-orb absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl" />
-        <div className="hero-orb absolute top-1/3 right-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="hero-orb absolute bottom-1/4 left-1/3 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl" />
-        <div className="hero-orb absolute top-1/2 right-1/3 w-64 h-64 rounded-full bg-teal-500/8 blur-3xl" />
+      {/* Interactive particle canvas background */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+
+      {/* Ambient glow layers */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/8 blur-[120px] animate-float" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-cyan-500/6 blur-[100px] animate-float" style={{ animationDelay: "3s" }} />
       </div>
 
-      {/* Subtle radial gradient overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(2,6,23,0.6)_70%)]" />
+      {/* Radial vignette overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(2,6,23,0.5)_70%)]" />
 
-      {/* Centered Content */}
+      {/* Content */}
       <div className="relative z-10 text-center space-y-8 max-w-4xl mx-auto">
         <h1 ref={headlineRef} className="text-5xl md:text-7xl font-light leading-tight">
           {"Hi, I'm"}{" "}

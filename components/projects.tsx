@@ -14,6 +14,8 @@ export default function Projects() {
   const titleRef = useRef<HTMLHeadingElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  const linkedIn = "https://www.linkedin.com/in/mulubrhan-legesse/"
+
   const projects = [
     {
       id: 1,
@@ -24,7 +26,6 @@ export default function Projects() {
       tech: ["Python", "Machine Learning", "React", "AI"],
       color: "from-blue-500 to-cyan-500",
       github: "https://github.com/muluxlabs/AI-Driven-Portfolio-Builder",
-      live: null,
     },
     {
       id: 2,
@@ -35,21 +36,39 @@ export default function Projects() {
       tech: ["Python", "Deep Learning", "TensorFlow", "Medical AI"],
       color: "from-teal-500 to-blue-500",
       github: "https://github.com/muluxlabs/Medical-Image-Analysis",
-      live: null,
     },
     {
       id: 3,
-      title: "BestWatch",
+      title: "Alumni Network App",
       description:
-        "A movie streaming platform where users can browse a curated list of movies, rate films, add to favorites, and watch. Built with Python/Flask backend. Supports Chromium browsers, Android, iOS, and desktop operating systems.",
-      image: "/images/project-5.png",
-      tech: ["Python", "Flask", "REST API", "JavaScript"],
-      color: "from-slate-500 to-blue-500",
-      github: "https://github.com/muluxlabs/BestWatch",
-      live: null,
+        "Professional networking web application for alumni to connect, share career opportunities, and maintain university relationships. Features user profiles, connection requests, and a real-time messaging system.",
+      image: "/images/project-2.png",
+      tech: ["React", "Node.js", "REST API", "MongoDB"],
+      color: "from-teal-500 to-cyan-500",
+      github: "https://github.com/muluxlabs",
     },
     {
       id: 4,
+      title: "Global Education Pathways",
+      description:
+        "A platform connecting students with study-abroad education opportunities worldwide. Browse universities, compare programs, access scholarship information, and receive guidance on international admission processes.",
+      image: "/images/project-education.jpg",
+      tech: ["React", "Next.js", "Node.js", "REST API"],
+      color: "from-blue-500 to-teal-500",
+      github: "https://github.com/muluxlabs",
+    },
+    {
+      id: 5,
+      title: "BestWatch",
+      description:
+        "A movie streaming platform where users can browse a curated list of movies, rate films, add to favorites, and watch. Built with Python/Flask backend. Supports Chromium browsers, smartphones, and all major desktop operating systems.",
+      image: "/images/project-bestwatch.jpg",
+      tech: ["Python", "Flask", "REST API", "JavaScript"],
+      color: "from-slate-500 to-blue-500",
+      github: "https://github.com/muluxlabs/BestWatch",
+    },
+    {
+      id: 6,
       title: "Voice Change Store & Stream",
       description:
         "Audio storage and streaming platform with a built-in voice modulator. Users can alter their voice in real-time with various effects, record, store, and stream audio content.",
@@ -57,10 +76,9 @@ export default function Projects() {
       tech: ["JavaScript", "Web Audio API", "Node.js", "Streaming"],
       color: "from-cyan-500 to-blue-500",
       github: "https://github.com/muluxlabs/voice-change-store-stream",
-      live: null,
     },
     {
-      id: 5,
+      id: 7,
       title: "AirBnB Clone",
       description:
         "Full-stack accommodation booking platform replicating core AirBnB functionality with property listings, search filters, and user authentication.",
@@ -68,32 +86,19 @@ export default function Projects() {
       tech: ["HTML", "CSS", "JavaScript"],
       color: "from-blue-500 to-cyan-500",
       github: "https://github.com/muluxlabs",
-      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
-      id: 6,
-      title: "Alumni Network App",
-      description:
-        "Professional networking web application for alumni to connect, share opportunities, and maintain university relationships.",
-      image: "/images/project-2.png",
-      tech: ["React", "Node.js", "REST API"],
-      color: "from-teal-500 to-blue-500",
-      github: "https://github.com/muluxlabs",
-      live: "https://muluxlabs.github.io/Portfolio/",
-    },
-    {
-      id: 7,
+      id: 8,
       title: "Weather App",
       description:
-        "Real-time weather application with location-based forecasts, dynamic UI updates, and integration with weather APIs.",
+        "Real-time weather application with location-based forecasts, dynamic UI updates, and integration with weather APIs for accurate global coverage.",
       image: "/images/project-3.png",
       tech: ["JavaScript", "API", "CSS"],
       color: "from-cyan-500 to-blue-500",
       github: "https://github.com/muluxlabs",
-      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
-      id: 8,
+      id: 9,
       title: "Virtual Piano",
       description:
         "Interactive browser-based piano with keyboard mapping, audio playback, and visual key animations for an immersive musical experience.",
@@ -101,18 +106,6 @@ export default function Projects() {
       tech: ["JavaScript", "Web Audio", "CSS"],
       color: "from-blue-500 to-teal-500",
       github: "https://github.com/muluxlabs",
-      live: "https://muluxlabs.github.io/Portfolio/",
-    },
-    {
-      id: 9,
-      title: "Calculator",
-      description:
-        "Feature-rich calculator application with clean UI design, keyboard support, and advanced mathematical operations.",
-      image: "/images/project-4.png",
-      tech: ["JavaScript", "HTML", "CSS"],
-      color: "from-blue-500 to-slate-500",
-      github: "https://github.com/muluxlabs",
-      live: "https://muluxlabs.github.io/Portfolio/",
     },
   ]
 
@@ -166,7 +159,7 @@ export default function Projects() {
               {/* Project Image */}
               <div className="relative h-48 mb-6 rounded-xl overflow-hidden">
                 <Image
-                  src={project.image || "/placeholder.svg"}
+                  src={project.image}
                   alt={project.title}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-500"
@@ -194,24 +187,17 @@ export default function Projects() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3 pt-4">
-                  {project.live && (
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex-1">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-full border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent text-slate-300"
-                      >
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Live Demo
-                      </Button>
-                    </a>
-                  )}
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={project.live ? "flex-1" : "w-full"}
-                  >
+                  <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="flex-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent text-slate-300"
+                    >
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Live Demo
+                    </Button>
+                  </a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1">
                     <Button
                       size="sm"
                       variant="outline"
