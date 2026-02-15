@@ -1,41 +1,52 @@
 import { NextResponse } from "next/server"
-import { Resend } from "resend"
-
-const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: Request) {
+  console.log("[v0] Contact API route hit")
+
+  let body: { name?: string; email?: string; message?: string }
+
+  // ── Parse body ──
   try {
-    const body = await request.json()
-    const { name, email, message } = body
+    body = await request.json()
+    console.log("[v0] Body parsed:", JSON.stringify(body))
+  } catch (err) {
+    console.log("[v0] Failed to parse body:", err)
+    return NextResponse.json(
+      { success: false, message: "Invalid request." },
+      { status: 400 },
+    )
+  }
 
-    // ── Validation ──
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
-      return NextResponse.json(
-        { success: false, message: "All fields are required." },
-        { status: 400 },
-      )
-    }
+  const { name, email, message } = body
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { success: false, message: "Invalid email address." },
-        { status: 400 },
-      )
-    }
+  // ── Validation ──
+  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+    return NextResponse.json(
+      { success: false, message: "All fields are required." },
+      { status: 400 },
+    )
+  }
 
-    // ── Step 1: Send admin notification via Web3Forms ──
-    const web3formsKey =
-      process.env.WEB3FORMS_ACCESS_KEY ||
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(email)) {
+    return NextResponse.json(
+      { success: false, message: "Invalid email address." },
+      { status: 400 },
+    )
+  }
 
-    if (!web3formsKey) {
-      return NextResponse.json(
-        { success: false, message: "Contact form is not configured." },
-        { status: 500 },
-      )
-    }
+  // ── Step 1: Send admin notification via Web3Forms ──
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+  console.log("[v0] Web3Forms key exists:", !!web3formsKey)
 
+  if (!web3formsKey) {
+    return NextResponse.json(
+      { success: false, message: "Contact form is not configured. Please contact the site admin." },
+      { status: 500 },
+    )
+  }
+
+  try {
     const adminRes = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -49,52 +60,70 @@ export async function POST(request: Request) {
       }),
     })
 
-    const adminData = await adminRes.json()
+    const adminText = await adminRes.text()
+    console.log("[v0] Web3Forms status:", adminRes.status, "response:", adminText)
+
+    let adminData: { success?: boolean }
+    try {
+      adminData = JSON.parse(adminText)
+    } catch {
+      console.log("[v0] Web3Forms returned non-JSON")
+      adminData = { success: false }
+    }
 
     if (!adminRes.ok || !adminData.success) {
-      console.log("[v0] Web3Forms failed:", JSON.stringify(adminData))
       return NextResponse.json(
         { success: false, message: "Failed to send message. Please try again." },
         { status: 500 },
       )
     }
-
-    // ── Step 2: Send confirmation email to client via Resend SDK ──
-    let confirmationSent = false
-
-    if (process.env.RESEND_API_KEY) {
-      try {
-        const { error } = await resend.emails.send({
-          from: "MuluxLabs <onboarding@resend.dev>",
-          to: email.trim(),
-          subject: "Thank you for contacting MuluxLabs",
-          html: buildConfirmationEmail(name.trim(), message.trim()),
-        })
-
-        if (error) {
-          console.log("[v0] Resend error:", JSON.stringify(error))
-        } else {
-          confirmationSent = true
-        }
-      } catch (err) {
-        console.log("[v0] Resend exception:", err)
-      }
-    }
-
-    return NextResponse.json({
-      success: true,
-      confirmationSent,
-      message: confirmationSent
-        ? "Message sent! A confirmation has been sent to your inbox."
-        : "Message sent successfully! We will get back to you within 1-2 working days.",
-    })
   } catch (err) {
-    console.log("[v0] API route error:", err)
+    console.log("[v0] Web3Forms fetch error:", err)
     return NextResponse.json(
-      { success: false, message: "An unexpected error occurred. Please try again later." },
+      { success: false, message: "Failed to send message. Please try again." },
       { status: 500 },
     )
   }
+
+  // ── Step 2: Send confirmation email to client via Resend REST API ──
+  let confirmationSent = false
+  const resendKey = process.env.RESEND_API_KEY
+  console.log("[v0] Resend key exists:", !!resendKey)
+
+  if (resendKey) {
+    try {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "MuluxLabs <onboarding@resend.dev>",
+          to: [email.trim()],
+          subject: "Thank you for contacting MuluxLabs",
+          html: buildConfirmationEmail(name.trim(), message.trim()),
+        }),
+      })
+
+      const resendText = await resendRes.text()
+      console.log("[v0] Resend status:", resendRes.status, "response:", resendText)
+      confirmationSent = resendRes.ok
+    } catch (err) {
+      console.log("[v0] Resend fetch error:", err)
+      // Non-critical -- admin already received the notification
+    }
+  }
+
+  console.log("[v0] Done. confirmationSent:", confirmationSent)
+
+  return NextResponse.json({
+    success: true,
+    confirmationSent,
+    message: confirmationSent
+      ? "Message sent! A confirmation email has been sent to your inbox."
+      : "Message sent successfully! We will get back to you within 1-2 working days.",
+  })
 }
 
 function buildConfirmationEmail(name: string, message: string): string {
