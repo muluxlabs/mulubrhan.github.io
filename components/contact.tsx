@@ -98,19 +98,24 @@ export default function Contact() {
     setErrorMsg("")
 
     try {
-      const response = await fetch("/api/contact", {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || ""
+
+      const formData = new FormData()
+      formData.append("access_key", accessKey)
+      formData.append("subject", `New Portfolio Contact from ${name.trim()}`)
+      formData.append("from_name", "MuluxLabs Portfolio")
+      formData.append("name", name.trim())
+      formData.append("email", email.trim())
+      formData.append("message", message.trim())
+
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-        }),
+        body: formData,
       })
 
       const data = await response.json()
 
-      if (data.success) {
+      if (response.ok && data.success) {
         setStatus("success")
         gsap.to(".submit-btn", { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 })
       } else {
