@@ -13,6 +13,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 type FormStatus = "idle" | "submitting" | "success" | "error"
 
+const WEB3FORMS_URL = "https://api.web3forms.com/submit"
+
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
@@ -59,7 +61,6 @@ export default function Contact() {
     return () => ctx.revert()
   }, [])
 
-  // Animate success overlay when status changes
   useEffect(() => {
     if (status === "success" && successRef.current) {
       gsap.fromTo(
@@ -99,26 +100,26 @@ export default function Contact() {
     setErrorMsg("")
 
     try {
-      const res = await fetch("/api/contact", {
+      // Submit directly to Web3Forms -- the access key is public by design
+      const formData = new FormData()
+      formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "")
+      formData.append("subject", `New Portfolio Contact from ${name.trim()}`)
+      formData.append("from_name", "MuluxLabs Portfolio")
+      formData.append("name", name.trim())
+      formData.append("email", email.trim())
+      formData.append("message", message.trim())
+
+      const response = await fetch(WEB3FORMS_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+        body: formData,
       })
 
-      let data
-      try {
-        data = await res.json()
-      } catch {
-        setErrorMsg("Unexpected server response. Please try again.")
-        setStatus("error")
-        return
-      }
+      const data = await response.json()
 
-      if (data.success) {
+      if (response.ok && data.success) {
         setStatus("success")
-        gsap.to(".submit-btn", { scale: 1.1, duration: 0.1, yoyo: true, repeat: 1 })
       } else {
-        setErrorMsg(data.message || "Something went wrong. Please try again.")
+        setErrorMsg(data.message || "Failed to send message. Please try again.")
         setStatus("error")
       }
     } catch {
@@ -143,7 +144,7 @@ export default function Contact() {
           <h2 className="text-4xl md:text-5xl font-light mb-6">
             Get In <span className="text-blue-400">Touch</span>
           </h2>
-          <p className="text-slate-400 text-lg">
+          <p className="text-slate-400 text-lg text-balance">
             {"Have a project in mind or just want to connect? Drop me a message -- I'd love to hear from you."}
           </p>
         </div>
@@ -172,10 +173,10 @@ export default function Contact() {
 
                   <h3 className="success-text text-2xl font-semibold text-white mb-3">Message Sent</h3>
                   <p className="success-text text-slate-400 leading-relaxed mb-2">
-                    Thank you for reaching out! Your message has been delivered successfully.
+                    Thank you for contacting us. Your message has been received successfully.
                   </p>
                   <p className="success-text text-slate-500 text-sm mb-6">
-                    You will receive a confirmation email shortly. I will get back to you within 1-2 working days.
+                    We will get back to you within 1-2 working days. A confirmation will be sent to your email shortly.
                   </p>
 
                   <Button
