@@ -162,21 +162,29 @@ export default function Contact() {
                     <X className="w-5 h-5" />
                   </button>
 
-                  <div className="success-check inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-500 mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-400" />
+                  <div className="success-check inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-500/15 border-2 border-emerald-400/60 mb-8 shadow-lg shadow-emerald-500/10">
+                    <CheckCircle2 className="w-12 h-12 text-emerald-400" />
                   </div>
 
-                  <h3 className="success-text text-2xl font-semibold text-white mb-3">Message Sent</h3>
-                  <p className="success-text text-slate-400 leading-relaxed mb-2">
-                    Thank you for contacting us. Your message has been received successfully.
+                  <h3 className="success-text text-2xl font-semibold text-white mb-4">
+                    Thank You for Reaching Out
+                  </h3>
+                  <p className="success-text text-slate-300 leading-relaxed mb-2 text-balance">
+                    Your message has been received successfully. We will review your requirements and get back to you
+                    shortly.
                   </p>
-                  <p className="success-text text-slate-500 text-sm mb-6">
-                    We will get back to you within 1-2 working days. A confirmation will be sent to your email shortly.
+                  <p className="success-text text-slate-500 text-sm mb-4 text-balance">
+                    Expect a response within 1-2 working days. We appreciate your trust in MuluxLabs.
                   </p>
+
+                  <div className="success-text flex items-center justify-center gap-2 text-xs text-slate-600 mb-8">
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Your message has been delivered to our team</span>
+                  </div>
 
                   <Button
                     onClick={resetForm}
-                    className="success-text bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-xl px-8"
+                    className="success-text bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-xl px-8 py-3 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
                   >
                     Send Another Message
                   </Button>
