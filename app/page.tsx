@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Hero from "@/components/hero"
 import About from "@/components/about"
 import Projects from "@/components/projects"
+import Experience from "@/components/experience"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import Preloader from "@/components/preloader"
@@ -84,6 +85,7 @@ export default function Home() {
         <Hero />
         <About />
         <Projects />
+        <Experience />
         <Contact />
         <Footer />
       </main>

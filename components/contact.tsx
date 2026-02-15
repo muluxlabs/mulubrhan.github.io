@@ -90,7 +90,7 @@ export default function Contact() {
             Get In <span className="text-blue-400">Touch</span>
           </h2>
           <p className="text-slate-400 text-lg">
-            Ready to bring your ideas to life? Let's create something amazing together.
+            {"Need help with your project? Let's work together to create something amazing."}
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function Contact() {
               <div className="space-y-4">
                 <div className="flex items-center text-slate-400">
                   <Mail className="w-5 h-5 mr-3 text-blue-400" />
-                  <span>hello@somesh.dev</span>
+                  <span>mulubrhan@muluxlabs.dev</span>
                 </div>
               </div>
             </div>
@@ -158,13 +158,19 @@ export default function Contact() {
             {/* Social Links */}
             <div ref={socialRef} className="flex justify-center space-x-6">
               {[
-                { icon: Github, href: "#", color: "hover:text-gray-400" },
-                { icon: Linkedin, href: "#", color: "hover:text-blue-400" },
-                { icon: Mail, href: "#", color: "hover:text-green-400" },
+                { icon: Github, href: "https://github.com/muluxlabs", color: "hover:text-gray-400" },
+                {
+                  icon: Linkedin,
+                  href: "https://www.linkedin.com/in/mulubrhan-legesse/",
+                  color: "hover:text-blue-400",
+                },
+                { icon: Mail, href: "mailto:mulubrhan@muluxlabs.dev", color: "hover:text-green-400" },
               ].map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 ${social.color} transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20`}
                 >
                   <social.icon className="w-6 h-6" />

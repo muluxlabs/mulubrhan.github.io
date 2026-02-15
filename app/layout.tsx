@@ -11,9 +11,10 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Somesh - Web Developer Portfolio",
-  description: "Futuristic portfolio showcasing cutting-edge web development skills",
-    generator: 'v0.dev'
+  title: "Mulubrhan Legesse - Full-Stack Developer & Software Engineer",
+  description:
+    "Portfolio of Mulubrhan Legesse — Software Engineer specializing in AI, SaaS, ERP Implementation, and Full-Stack Web Development. Ethiopian-born, India-educated innovator.",
+  generator: "v0.dev",
 }
 
 export default function RootLayout({

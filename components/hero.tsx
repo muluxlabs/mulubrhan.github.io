@@ -92,21 +92,25 @@ export default function Hero() {
       <div className="relative z-10 text-center space-y-8 max-w-4xl mx-auto">
         <h1 ref={headlineRef} className="text-5xl md:text-7xl font-light leading-tight">
           Hi, I'm{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Somesh</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Mulubrhan</span>
           <br />
-          <span className="text-slate-100">Web Developer</span>
+          <span className="text-slate-100">Software Engineer</span>
         </h1>
 
         <p ref={subtitleRef} className="text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
-          Crafting immersive digital experiences with cutting-edge technologies and creative innovation.
+          Ethiopian-born, India-educated innovator specializing in AI, SaaS, ERP Implementation, and Full-Stack Web
+          Development.
         </p>
 
         <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Button
             size="lg"
             className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-8 py-4 rounded-full text-lg font-medium shadow-lg hover:shadow-blue-500/25 transition-all duration-300 hover:scale-105"
+            onClick={() => {
+              window.open("https://www.linkedin.com/in/mulubrhan-legesse/", "_blank")
+            }}
           >
-            Hire Me
+            Connect with Me
           </Button>
 
           <Button

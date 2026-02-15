@@ -54,7 +54,7 @@ export default function Preloader() {
       {/* Animated logo */}
       <div ref={logoRef} className="mb-8">
         <h1 className="text-6xl font-light text-white tracking-wider">
-          <span className="text-blue-400">S</span>omesh
+          <span className="text-blue-400">M</span>ulux<span className="text-cyan-400">Labs</span>
         </h1>
       </div>
 

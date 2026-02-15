@@ -32,13 +32,13 @@ export default function Navigation() {
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="nav-item">
             <h2 className="text-2xl font-light text-white tracking-wide">
-              <span className="text-blue-400">S</span>omesh
+              <span className="text-blue-400">M</span>ulux<span className="text-cyan-400">Labs</span>
             </h2>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
-            {["Home", "About", "Projects", "Contact"].map((item) => (
+            {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
@@ -60,7 +60,7 @@ export default function Navigation() {
       {isOpen && (
         <div className="fixed inset-0 bg-slate-950/95 backdrop-blur-lg z-50 md:hidden">
           <div className="flex flex-col items-center justify-center h-full space-y-8">
-            {["Home", "About", "Projects", "Contact"].map((item) => (
+            {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}

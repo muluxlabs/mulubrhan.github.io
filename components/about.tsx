@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Image from "next/image"
-import { Code, Palette, Zap, Globe, Database, Smartphone } from "lucide-react"
+import { Code, Palette, Zap, Globe, Database, Smartphone, Brain, Server, Layout } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,9 +18,12 @@ export default function About() {
     { icon: Code, name: "HTML/CSS", color: "text-orange-400" },
     { icon: Zap, name: "JavaScript", color: "text-yellow-400" },
     { icon: Globe, name: "React", color: "text-blue-400" },
-    { icon: Database, name: "Node.js", color: "text-green-400" },
-    { icon: Palette, name: "GSAP", color: "text-purple-400" },
-    { icon: Smartphone, name: "Next.js", color: "text-slate-400" },
+    { icon: Server, name: "Node.js", color: "text-green-400" },
+    { icon: Brain, name: "Python", color: "text-cyan-400" },
+    { icon: Database, name: "REST APIs", color: "text-teal-400" },
+    { icon: Layout, name: "Angular", color: "text-red-400" },
+    { icon: Smartphone, name: "Responsive", color: "text-slate-400" },
+    { icon: Palette, name: "UI/UX", color: "text-blue-300" },
   ]
 
   useEffect(() => {
@@ -127,12 +130,18 @@ export default function About() {
                 About <span className="text-blue-400">Me</span>
               </h2>
               <p className="text-slate-400 text-lg leading-relaxed mb-6">
-                I'm a passionate web developer with expertise in creating immersive digital experiences. I specialize in
-                modern web technologies and love bringing creative ideas to life through code.
+                I'm Mulubrhan Legesse, an Ethiopian-born, India-educated software engineer with a passion for building
+                innovative digital solutions. I hold a B.Tech from Marwadi University (8.69 CGPA) and specialize in
+                full-stack web development, Python programming, and enterprise software.
+              </p>
+              <p className="text-slate-400 text-lg leading-relaxed mb-6">
+                With experience spanning web development internships, Python development, and business development in
+                ERP systems, I bring a unique blend of technical expertise and business acumen to every project.
               </p>
               <p className="text-slate-400 text-lg leading-relaxed">
-                With a keen eye for design and a deep understanding of user experience, I craft websites that not only
-                look stunning but also perform exceptionally well.
+                Beyond code, I'm an AIU table tennis champion and SII Scholar, bringing the same competitive drive and
+                discipline to my professional endeavors. I'm passionate about EdTech, B2B digital transformation, and
+                career coaching.
               </p>
             </div>
 

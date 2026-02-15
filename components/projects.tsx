@@ -17,51 +17,69 @@ export default function Projects() {
   const projects = [
     {
       id: 1,
-      title: "Corporate Website",
-      description: "Modern business website with team showcase and contact forms",
+      title: "AirBnB Clone",
+      description:
+        "Full-stack accommodation booking platform replicating core AirBnB functionality with property listings, search, and user authentication.",
       image: "/images/project-1.png",
-      tech: ["React", "Next.js", "Tailwind"],
+      tech: ["HTML", "CSS", "JavaScript"],
       color: "from-blue-500 to-cyan-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
       id: 2,
-      title: "Calculator App",
-      description: "Clean and functional calculator with modern UI design",
+      title: "Alumni Network App",
+      description:
+        "Professional networking web application for alumni to connect, share opportunities, and maintain university relationships.",
       image: "/images/project-2.png",
-      tech: ["JavaScript", "CSS", "HTML"],
-      color: "from-purple-500 to-pink-500",
+      tech: ["React", "Node.js", "REST API"],
+      color: "from-teal-500 to-blue-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
       id: 3,
-      title: "Real Estate Platform",
-      description: "Property listing platform with advanced search features",
+      title: "Weather App",
+      description:
+        "Real-time weather application with location-based forecasts, dynamic UI updates, and integration with weather APIs.",
       image: "/images/project-3.png",
-      tech: ["React", "Node.js", "MongoDB"],
-      color: "from-green-500 to-teal-500",
+      tech: ["JavaScript", "API", "CSS"],
+      color: "from-cyan-500 to-blue-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
       id: 4,
-      title: "Lead Generation Site",
-      description: "High-converting landing page with 3D illustrations",
+      title: "Calculator",
+      description:
+        "Feature-rich calculator application with clean UI design, keyboard support, and advanced mathematical operations.",
       image: "/images/project-4.png",
-      tech: ["Next.js", "GSAP", "Tailwind"],
-      color: "from-orange-500 to-red-500",
+      tech: ["JavaScript", "HTML", "CSS"],
+      color: "from-blue-500 to-slate-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
       id: 5,
-      title: "Programmer Memes",
-      description: "Fun application for developer memes and jokes",
+      title: "BestWatch WebApp",
+      description:
+        "E-commerce platform for luxury watches with product catalog, filtering, and responsive design for all devices.",
       image: "/images/project-5.png",
-      tech: ["React", "API", "CSS"],
-      color: "from-indigo-500 to-purple-500",
+      tech: ["HTML", "CSS", "JavaScript"],
+      color: "from-slate-500 to-blue-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
     {
       id: 6,
-      title: "Organic Food Store",
-      description: "E-commerce platform for organic fruits and vegetables",
+      title: "Virtual Piano",
+      description:
+        "Interactive browser-based piano with keyboard mapping, audio playback, and visual key animations for an immersive experience.",
       image: "/images/project-6.png",
-      tech: ["Next.js", "Stripe", "Tailwind"],
-      color: "from-lime-500 to-green-500",
+      tech: ["JavaScript", "Web Audio", "CSS"],
+      color: "from-blue-500 to-teal-500",
+      github: "https://github.com/muluxlabs",
+      live: "https://muluxlabs.github.io/Portfolio/",
     },
   ]
 
@@ -154,22 +172,26 @@ export default function Projects() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3 pt-4">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent"
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    Live Demo
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent"
-                  >
-                    <Github className="w-4 h-4 mr-2" />
-                    Code
-                  </Button>
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent text-slate-300"
+                    >
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Live Demo
+                    </Button>
+                  </a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 bg-transparent text-slate-300"
+                    >
+                      <Github className="w-4 h-4 mr-2" />
+                      Code
+                    </Button>
+                  </a>
                 </div>
               </div>
 

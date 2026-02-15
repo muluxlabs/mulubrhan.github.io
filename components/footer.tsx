@@ -58,11 +58,11 @@ export default function Footer() {
           {/* About Column */}
           <div className="space-y-4">
             <h3 className="text-2xl font-light text-white tracking-wide">
-              <span className="text-blue-400">S</span>omesh
+              <span className="text-blue-400">M</span>ulux<span className="text-cyan-400">Labs</span>
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Passionate web developer creating immersive digital experiences with modern technologies. Let's build
-              something amazing together.
+              Software Engineer specializing in AI, SaaS, ERP Implementation, and Full-Stack Development. Building
+              innovative digital solutions that drive real-world impact.
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="text-lg font-medium text-white">Quick Links</h4>
             <div className="flex flex-col space-y-2">
-              {["Home", "About", "Projects", "Contact"].map((item) => (
+              {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
                 <button
                   key={item}
                   onClick={() => {
@@ -91,11 +91,13 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="text-lg font-medium text-white">Services</h4>
             <div className="flex flex-col space-y-2">
-              {["Web Development", "UI/UX Design", "Frontend Development", "Animation & GSAP"].map((service) => (
-                <span key={service} className="text-slate-400 text-sm">
-                  {service}
-                </span>
-              ))}
+              {["Full-Stack Development", "Python & AI Solutions", "ERP Implementation", "B2B Digital Transformation"].map(
+                (service) => (
+                  <span key={service} className="text-slate-400 text-sm">
+                    {service}
+                  </span>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -103,9 +105,17 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-slate-400 text-sm">
-            Made with <span className="text-red-400">❤️</span> by <span className="text-blue-400">Somesh</span>
+            Built by <span className="text-blue-400">Mulubrhan Legesse</span> |{" "}
+            <a
+              href="https://muluxlabs.github.io/Portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              MuluxLabs
+            </a>
           </p>
-          <p className="text-slate-500 text-sm">© 2024 Somesh. All rights reserved.</p>
+          <p className="text-slate-500 text-sm">{"© 2025 MuluxLabs. All rights reserved."}</p>
         </div>
       </div>
     </footer>
