@@ -116,7 +116,7 @@ export default function Footer() {
               MuluxLabs
             </a>
           </p>
-          <p className="text-slate-500 text-sm">{"© 2025 MuluxLabs. All rights reserved."}</p>
+          <p className="text-slate-500 text-sm">{`© ${new Date().getFullYear()} MuluxLabs. All rights reserved.`}</p>
         </div>
       </div>
     </footer>
