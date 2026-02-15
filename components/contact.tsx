@@ -150,7 +150,7 @@ export default function Contact() {
               <div className="space-y-4">
                 <div className="flex items-center text-slate-400">
                   <Mail className="w-5 h-5 mr-3 text-blue-400" />
-                  <span>mulubrhan@muluxlabs.dev</span>
+                  <span>legesse.mulubrhan@gmail.com</span>
                 </div>
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function Contact() {
                   href: "https://www.linkedin.com/in/mulubrhan-legesse/",
                   color: "hover:text-blue-400",
                 },
-                { icon: Mail, href: "mailto:mulubrhan@muluxlabs.dev", color: "hover:text-green-400" },
+                { icon: Mail, href: "mailto:legesse.mulubrhan@gmail.com", color: "hover:text-green-400" },
               ].map((social, index) => (
                 <a
                   key={index}

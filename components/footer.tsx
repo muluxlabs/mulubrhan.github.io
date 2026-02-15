@@ -70,11 +70,12 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="text-lg font-medium text-white">Quick Links</h4>
             <div className="flex flex-col space-y-2">
-              {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
+              {["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
                 <button
                   key={item}
                   onClick={() => {
-                    const element = document.getElementById(item.toLowerCase())
+                    const id = item === "Skills" ? "about" : item.toLowerCase()
+                    const element = document.getElementById(id)
                     if (element) {
                       element.scrollIntoView({ behavior: "smooth" })
                     }

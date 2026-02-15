@@ -14,7 +14,7 @@ export default function Navigation() {
       y: -20,
       duration: 0.8,
       stagger: 0.1,
-      delay: 3, // After preloader
+      delay: 2, // After preloader
     })
   }, [])
 
@@ -38,10 +38,10 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
-            {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
+            {["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
               <button
                 key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
+                onClick={() => scrollToSection(item === "Skills" ? "about" : item.toLowerCase())}
                 className="nav-item text-slate-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
               >
                 {item}
@@ -60,10 +60,10 @@ export default function Navigation() {
       {isOpen && (
         <div className="fixed inset-0 bg-slate-950/95 backdrop-blur-lg z-50 md:hidden">
           <div className="flex flex-col items-center justify-center h-full space-y-8">
-            {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
+            {["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
               <button
                 key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
+                onClick={() => scrollToSection(item === "Skills" ? "about" : item.toLowerCase())}
                 className="text-2xl text-slate-300 hover:text-white transition-colors duration-300"
               >
                 {item}

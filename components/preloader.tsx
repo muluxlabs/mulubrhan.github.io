@@ -19,20 +19,19 @@ export default function Preloader() {
       ease: "power2.out",
     })
 
-    // Progress bar animation
+    // Progress bar animation -- faster for snappier experience
     tl.to(
       progressBarRef.current,
       {
         width: "100%",
-        duration: 2,
+        duration: 1.2,
         ease: "power2.out",
         onComplete: () => {
-          // Hide preloader after loading
           gsap.to(preloaderRef.current, {
             opacity: 0,
             scale: 0.9,
-            duration: 1,
-            delay: 0.5,
+            duration: 0.6,
+            delay: 0.2,
             onComplete: () => {
               if (preloaderRef.current) {
                 preloaderRef.current.style.display = "none"

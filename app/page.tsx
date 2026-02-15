@@ -59,12 +59,10 @@ export default function Home() {
       <Preloader />
       <Navigation />
 
-      {/* Floating background orbs */}
+      {/* Floating background orbs -- kept lightweight */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="glow-orb absolute top-20 left-10 w-32 h-32 bg-blue-500/20 rounded-full blur-xl"></div>
-        <div className="glow-orb absolute top-40 right-20 w-24 h-24 bg-purple-500/20 rounded-full blur-xl"></div>
-        <div className="glow-orb absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/20 rounded-full blur-xl"></div>
-        <div className="glow-orb absolute bottom-20 right-1/3 w-28 h-28 bg-violet-500/20 rounded-full blur-xl"></div>
+        <div className="glow-orb absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
+        <div className="glow-orb absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl"></div>
       </div>
 
       {/* Grid background pattern */}
