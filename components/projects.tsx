@@ -55,7 +55,8 @@ export default function Projects() {
       image: "/images/project-education.jpg",
       tech: ["React", "Next.js", "Node.js", "REST API"],
       color: "from-blue-500 to-teal-500",
-      github: "https://github.com/muluxlabs",
+      github: "https://github.com/muluxlabs/Global-Education-Pathways",
+      live: "https://global-education-pathways-6v25kcj5f.vercel.app/",
     },
     {
       id: 5,
@@ -187,7 +188,12 @@ export default function Projects() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3 pt-4">
-                  <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <a
+                    href={project.live || linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
                     <Button
                       size="sm"
                       variant="outline"
