@@ -105,11 +105,17 @@ export default function Contact() {
         body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
       })
 
-      const data = await res.json()
+      let data
+      try {
+        data = await res.json()
+      } catch {
+        setErrorMsg("Unexpected server response. Please try again.")
+        setStatus("error")
+        return
+      }
 
       if (data.success) {
         setStatus("success")
-        // Animate the submit button
         gsap.to(".submit-btn", { scale: 1.1, duration: 0.1, yoyo: true, repeat: 1 })
       } else {
         setErrorMsg(data.message || "Something went wrong. Please try again.")
