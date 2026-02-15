@@ -24,7 +24,7 @@ export async function POST(request: Request) {
 
     const accessKey = process.env.WEB3FORMS_ACCESS_KEY
     if (!accessKey) {
-      console.error("[v0] WEB3FORMS_ACCESS_KEY is not set")
+      console.error("WEB3FORMS_ACCESS_KEY is not set")
       return NextResponse.json(
         { success: false, message: "Contact form is not configured. Please try again later." },
         { status: 500 },
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       )
     }
   } catch (error) {
-    console.error("[v0] Contact form error:", error)
+    console.error("Contact form error:", error)
     return NextResponse.json(
       { success: false, message: "An unexpected error occurred. Please try again later." },
       { status: 500 },
