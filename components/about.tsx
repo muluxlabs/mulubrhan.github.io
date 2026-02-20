@@ -85,7 +85,9 @@ export default function About() {
   const contentRef = useRef<HTMLDivElement>(null)
   const skillsRef = useRef<HTMLDivElement>(null)
   const clientsRef = useRef<HTMLDivElement>(null)
-  const [activeCategory, setActiveCategory] = useState("frontend")
+  const [activeCategory, setActiveCategory] = useState("business")
+  const [userInteracted, setUserInteracted] = useState(false)
+  const skillsSectionInView = useRef(false)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -142,6 +144,44 @@ export default function About() {
 
     return () => ctx.revert()
   }, [])
+
+  // Auto-rotate skill tabs when the section is in view and user hasn't clicked
+  useEffect(() => {
+    const order = ["business", "frontend", "backend"]
+    let interval: ReturnType<typeof setInterval> | null = null
+
+    const trigger = ScrollTrigger.create({
+      trigger: skillsRef.current,
+      start: "top 80%",
+      end: "bottom 20%",
+      onEnter: () => {
+        skillsSectionInView.current = true
+      },
+      onLeave: () => {
+        skillsSectionInView.current = false
+      },
+      onEnterBack: () => {
+        skillsSectionInView.current = true
+      },
+      onLeaveBack: () => {
+        skillsSectionInView.current = false
+      },
+    })
+
+    interval = setInterval(() => {
+      if (skillsSectionInView.current && !userInteracted) {
+        setActiveCategory((prev) => {
+          const idx = order.indexOf(prev)
+          return order[(idx + 1) % order.length]
+        })
+      }
+    }, 3000)
+
+    return () => {
+      trigger.kill()
+      if (interval) clearInterval(interval)
+    }
+  }, [userInteracted])
 
   // Animate skills when category changes
   useEffect(() => {
@@ -208,7 +248,12 @@ export default function About() {
             {skillCategories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => {
+                  setUserInteracted(true)
+                  setActiveCategory(cat.id)
+                  // Resume auto-rotation after 10s of inactivity
+                  setTimeout(() => setUserInteracted(false), 10000)
+                }}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat.id
                     ? "bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/25"

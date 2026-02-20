@@ -3,63 +3,49 @@
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react"
+import { Briefcase, GraduationCap, Award, ExternalLink, TrendingUp, Code } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
 const experiences = [
   {
     type: "work",
+    icon: TrendingUp,
     title: "Business Development Manager",
-    company: "Bloomfield Innovations | UniRP",
+    company: "Bloomfield Innovations || UniRP",
     period: "Apr 2025 - Present",
     description:
       "Leading business development initiatives for ERP implementation solutions. Driving B2B digital transformation strategies for educational institutions across multiple regions.",
-    skills: ["ERP Systems", "B2B Sales", "Digital Transformation"],
+    skills: ["ERP Systems", "B2B Sales", "Digital Transformation", "Client Relations"],
   },
   {
     type: "work",
+    icon: Code,
+    title: "Web Developer",
+    company: "Oasis Infobyte || InternSavy || InternPe",
+    period: "May 2023 - Aug 2023 (4 months)",
+    description:
+      "Collaborated across multiple teams to build and maintain web applications. Created RESTful APIs with Node.js, implemented frontend frameworks (React, Angular), and delivered responsive, mobile-optimized interfaces.",
+    skills: ["React", "Angular", "Node.js", "REST APIs", "Responsive Design"],
+  },
+  {
+    type: "work",
+    icon: Briefcase,
     title: "Python Developer",
     company: "CodeClause",
-    period: "Jul 2023 - Jan 2024",
+    period: "Jul 2023 - Jan 2024 (7 months)",
     description:
-      "Developed Python-based solutions and applications for clients in the IT consulting space. Built automation tools and data processing pipelines.",
-    skills: ["Python", "Automation", "Data Processing"],
-  },
-  {
-    type: "work",
-    title: "Web Developer",
-    company: "Oasis Infobyte",
-    period: "Jun 2023 - Aug 2023",
-    description:
-      "Collaborated within a team to develop and maintain web applications. Built responsive interfaces and implemented modern frontend frameworks.",
-    skills: ["React", "JavaScript", "Responsive Design"],
-  },
-  {
-    type: "work",
-    title: "Junior Web Developer",
-    company: "InternSavy",
-    period: "Jun 2023 - Jul 2023",
-    description:
-      "Assisted in development and maintenance of company websites. Performed testing and troubleshooting for optimal performance. Contributed to responsive design implementation.",
-    skills: ["HTML/CSS", "Testing", "Mobile Optimization"],
-  },
-  {
-    type: "work",
-    title: "Web Developer Intern",
-    company: "InternPe",
-    period: "May 2023 - Jun 2023",
-    description:
-      "Created RESTful APIs and integrated them with back-end systems using Node.js. Implemented front-end frameworks including React and Angular for enhanced user interfaces.",
-    skills: ["Node.js", "REST APIs", "Angular"],
+      "Developed Python-based solutions and automation tools for clients in the IT consulting space. Built data processing pipelines and scalable backend services.",
+    skills: ["Python", "Automation", "Data Processing", "Backend Services"],
   },
   {
     type: "education",
+    icon: GraduationCap,
     title: "B.Tech in Computer Science",
     company: "Marwadi University, Rajkot, Gujarat",
     period: "2021 - 2025",
     description:
-      "Graduated with 8.69 CGPA. Active in extracurricular activities including representing the university in All Indian Universities (AIU) table tennis tournaments.",
+      "Graduated with 8.69 CGPA. Active in extracurricular activities including representing the university in All Indian Universities (AIU) table tennis tournaments. SII Scholar recipient.",
     skills: ["Computer Science", "Table Tennis Champion", "SII Scholar"],
   },
 ]
@@ -155,35 +141,49 @@ export default function Experience() {
           <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500 via-cyan-500 to-transparent hidden md:block" />
 
           <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <div key={index} className="timeline-item relative flex gap-6 md:gap-10">
-                {/* Icon */}
-                <div className="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center">
-                  {exp.type === "education" ? (
-                    <GraduationCap className="w-6 h-6 text-cyan-400" />
-                  ) : (
-                    <Briefcase className="w-6 h-6 text-blue-400" />
-                  )}
-                </div>
+            {experiences.map((exp, index) => {
+              const Icon = exp.icon
+              return (
+                <div key={index} className="timeline-item relative flex gap-6 md:gap-10">
+                  {/* Icon */}
+                  <div className="relative z-10 flex-shrink-0 w-16 h-16 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center">
+                    <Icon
+                      className={`w-6 h-6 ${exp.type === "education" ? "text-cyan-400" : "text-blue-400"}`}
+                    />
+                  </div>
 
-                {/* Content */}
-                <div className="flex-1 p-6 rounded-2xl bg-slate-900/50 backdrop-blur-sm border border-slate-800 hover:border-blue-500/40 transition-all duration-300">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                    <h3 className="text-lg font-semibold text-slate-100">{exp.title}</h3>
-                    <span className="text-sm text-blue-400 whitespace-nowrap">{exp.period}</span>
-                  </div>
-                  <p className="text-blue-300/80 text-sm mb-3">{exp.company}</p>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{exp.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.skills.map((skill) => (
-                      <span key={skill} className="px-3 py-1 text-xs bg-slate-800 text-slate-300 rounded-full">
-                        {skill}
-                      </span>
-                    ))}
+                  {/* Content */}
+                  <div className="flex-1 p-6 rounded-2xl bg-slate-900/50 backdrop-blur-sm border border-slate-800 hover:border-blue-500/40 transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                      <h3 className="text-lg font-semibold text-slate-100">{exp.title}</h3>
+                      <span className="text-sm text-blue-400 whitespace-nowrap">{exp.period}</span>
+                    </div>
+                    {/* Company names with || separator styled */}
+                    <p className="text-sm mb-3">
+                      {exp.company.split(" || ").map((name, i, arr) => (
+                        <span key={i}>
+                          <span className="text-blue-300/80">{name}</span>
+                          {i < arr.length - 1 && (
+                            <span className="text-slate-600 mx-2">{"||"}</span>
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                    <p className="text-slate-400 text-sm leading-relaxed mb-4">{exp.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 text-xs bg-slate-800 text-slate-300 rounded-full"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
 
