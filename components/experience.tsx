@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Briefcase, GraduationCap, Award } from "lucide-react"
+import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -65,11 +65,34 @@ const experiences = [
 ]
 
 const certifications = [
-  "ALX Software Engineering (Back End Specialization)",
-  "Responsive Web Design - freeCodeCamp",
-  "Python Data Structures - Coursera",
-  "Programming for Everybody (Python) - Coursera",
-  "Hackathon Winner - Marwadi University",
+  {
+    name: "ALX Software Engineering (Back End Specialization)",
+    url: "https://drive.google.com/file/d/1BVOzb_aSfIm0yKfBxxS_519TjaJxH2TI/view?pli=1",
+  },
+  {
+    name: "Responsive Web Design - freeCodeCamp",
+    url: "https://www.freecodecamp.org/certification/mulubrhan/responsive-web-design",
+  },
+  {
+    name: "Python Data Structures - Coursera",
+    url: "https://www.coursera.org/account/accomplishments/certificate/49R8P5B2CF35",
+  },
+  {
+    name: "Programming for Everybody (Python) - Coursera",
+    url: "https://www.coursera.org/account/accomplishments/certificate/PFRN8ZBZARWR",
+  },
+  {
+    name: "Hackathon Winner - Marwadi University",
+    url: "https://drive.google.com/file/d/1FjQI0X22Hb4nYxQ9VVa9OCUUgGLPGJ4N/view",
+  },
+  {
+    name: "Leaders of Tomorrow Digital Exchange Program",
+    url: "https://drive.google.com/file/d/1djAi9agVLZIPe3C18fE_VfGeX_Y0e9-J/view",
+  },
+  {
+    name: "Certificate of Appreciation",
+    url: "https://drive.google.com/file/d/1EwWdnKpNY_ZbbJqvAMd_Otd4qTpXS2EL/view",
+  },
 ]
 
 export default function Experience() {
@@ -172,12 +195,16 @@ export default function Experience() {
           </h3>
           <div className="flex flex-wrap justify-center gap-3">
             {certifications.map((cert, index) => (
-              <span
+              <a
                 key={index}
-                className="cert-item px-4 py-2 text-sm bg-slate-900/60 backdrop-blur-sm border border-slate-700 text-slate-300 rounded-full hover:border-cyan-500/50 hover:text-cyan-300 transition-all duration-300"
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cert-item inline-flex items-center gap-2 px-4 py-2 text-sm bg-slate-900/60 backdrop-blur-sm border border-slate-700 text-slate-300 rounded-full hover:border-cyan-500/50 hover:text-cyan-300 hover:bg-slate-800/60 transition-all duration-300 cursor-pointer"
               >
-                {cert}
-              </span>
+                {cert.name}
+                <ExternalLink className="w-3.5 h-3.5 opacity-50" />
+              </a>
             ))}
           </div>
         </div>
