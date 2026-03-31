@@ -1,85 +1,43 @@
-"use client"
-
-import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import Hero from "@/components/hero"
-import About from "@/components/about"
-import Projects from "@/components/projects"
-import Experience from "@/components/experience"
-import Contact from "@/components/contact"
-import Footer from "@/components/footer"
+import dynamic from "next/dynamic"
 import Preloader from "@/components/preloader"
 import Navigation from "@/components/navigation"
-import Lenis from "@studio-freight/lenis"
 
-gsap.registerPlugin(ScrollTrigger)
+// Dynamic imports for below-the-fold sections (no SSR needed for these client components)
+const Hero = dynamic(() => import("@/components/hero"), { ssr: false })
+const About = dynamic(() => import("@/components/about"), { ssr: false })
+const Projects = dynamic(() => import("@/components/projects"), { ssr: false })
+const Experience = dynamic(() => import("@/components/experience"), { ssr: false })
+const Contact = dynamic(() => import("@/components/contact"), { ssr: false })
+const Footer = dynamic(() => import("@/components/footer"), { ssr: false })
 
 export default function Home() {
-  const mainRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    // Smooth scroll setup
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: "vertical",
-      gestureDirection: "vertical",
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
-    })
-
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    requestAnimationFrame(raf)
-
-    // Floating background elements animation
-    gsap.to(".glow-orb", {
-      y: -20,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: "power1.inOut",
-      stagger: 0.5,
-    })
-
-    return () => {
-      lenis.destroy()
-    }
-  }, [])
-
   return (
     <div className="relative min-h-screen bg-slate-950 text-white overflow-x-hidden">
       <Preloader />
       <Navigation />
 
-      {/* Floating background orbs -- kept lightweight */}
+      {/* Lightweight CSS background elements */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="glow-orb absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
-        <div className="glow-orb absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl"></div>
+        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl animate-float" />
+        <div
+          className="absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl animate-float"
+          style={{ animationDelay: "2s" }}
+        />
       </div>
 
       {/* Grid background pattern */}
-      <div className="fixed inset-0 opacity-10 pointer-events-none z-0">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
+      <div
+        className="fixed inset-0 opacity-10 pointer-events-none z-0"
+        style={{
+          backgroundImage: `
             linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
             linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
           `,
-            backgroundSize: "50px 50px",
-          }}
-        ></div>
-      </div>
+          backgroundSize: "50px 50px",
+        }}
+      />
 
-      <main ref={mainRef} className="relative z-10">
+      <main className="relative z-10">
         <Hero />
         <About />
         <Projects />
