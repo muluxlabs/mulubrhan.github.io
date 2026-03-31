@@ -208,6 +208,7 @@ export default function About() {
                   src="/images/profile.jpg"
                   alt="Mulubrhan Legesse"
                   fill
+                  sizes="320px"
                   className="object-cover object-top"
                   priority
                 />
