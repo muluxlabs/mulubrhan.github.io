@@ -25,8 +25,28 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle")
   const [errorMsg, setErrorMsg] = useState("")
   const [touched, setTouched] = useState({ name: false, email: false, message: false })
+  const [showLinkedInBadge, setShowLinkedInBadge] = useState(false)
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
+  // Reinitialize LinkedIn badge when popup opens
+  useEffect(() => {
+    if (showLinkedInBadge && typeof window !== "undefined") {
+      // Small delay to ensure DOM is ready, then trigger LinkedIn's badge render
+      const timer = setTimeout(() => {
+        const script = document.querySelector('script[src*="platform.linkedin.com/badges"]')
+        if (script) {
+          // Remove and re-add to trigger reprocessing
+          const newScript = document.createElement("script")
+          newScript.src = "https://platform.linkedin.com/badges/js/profile.js"
+          newScript.async = true
+          newScript.defer = true
+          document.body.appendChild(newScript)
+        }
+      }, 100)
+      return () => clearTimeout(timer)
+    }
+  }, [showLinkedInBadge])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -331,32 +351,77 @@ export default function Contact() {
 
             {/* Social Links */}
             <div ref={socialRef} className="flex justify-center gap-6">
-              {[
-                { icon: Github, href: "https://github.com/muluxlabs", color: "hover:text-slate-300", label: "GitHub" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/mulubrhan-legesse/",
-                  color: "hover:text-blue-400",
-                  label: "LinkedIn",
-                },
-                {
-                  icon: Mail,
-                  href: "mailto:legesse.mulubrhan@gmail.com",
-                  color: "hover:text-emerald-400",
-                  label: "Email",
-                },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className={`social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 ${social.color} transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20`}
+              {/* GitHub */}
+              <a
+                href="https://github.com/muluxlabs"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 hover:text-slate-300 transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20"
+              >
+                <Github className="w-6 h-6" />
+              </a>
+
+              {/* LinkedIn with Badge Popup */}
+              <div className="relative">
+                <button
+                  onClick={() => setShowLinkedInBadge(!showLinkedInBadge)}
+                  aria-label="LinkedIn"
+                  className="social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 hover:text-blue-400 transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20"
                 >
-                  <social.icon className="w-6 h-6" />
-                </a>
-              ))}
+                  <Linkedin className="w-6 h-6" />
+                </button>
+
+                {/* LinkedIn Badge Popup */}
+                {showLinkedInBadge && (
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 z-50">
+                    <div className="relative bg-slate-900 rounded-xl border border-slate-700 p-4 shadow-2xl shadow-blue-500/10">
+                      {/* Close button */}
+                      <button
+                        onClick={() => setShowLinkedInBadge(false)}
+                        className="absolute -top-2 -right-2 w-6 h-6 bg-slate-800 hover:bg-slate-700 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors border border-slate-600"
+                        aria-label="Close"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+
+                      {/* LinkedIn Badge */}
+                      <div
+                        className="badge-base LI-profile-badge"
+                        data-locale="en_US"
+                        data-size="medium"
+                        data-theme="dark"
+                        data-type="VERTICAL"
+                        data-vanity="mulubrhan-legesse"
+                        data-version="v1"
+                      >
+                        <a
+                          className="badge-base__link LI-simple-link"
+                          href="https://et.linkedin.com/in/mulubrhan-legesse?trk=profile-badge"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Mulubrhan Legesse
+                        </a>
+                      </div>
+
+                      {/* Arrow pointer */}
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-slate-700" />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Email */}
+              <a
+                href="mailto:legesse.mulubrhan@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Email"
+                className="social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 hover:text-emerald-400 transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20"
+              >
+                <Mail className="w-6 h-6" />
+              </a>
             </div>
           </div>
         </div>
