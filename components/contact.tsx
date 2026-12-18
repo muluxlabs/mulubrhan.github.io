@@ -1,366 +1,321 @@
 "use client"
 
 import type React from "react"
-import { useEffect, useRef, useState } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Github, Linkedin, Mail, Send, CheckCircle2, AlertCircle, X } from "lucide-react"
+import { useMemo, useRef, useState } from "react"
+import { AlertCircle, ArrowUpRight, Check, Copy, Download, Github, Linkedin, Loader2, Send } from "lucide-react"
+import { gallery, links, profile, services } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
-gsap.registerPlugin(ScrollTrigger)
+type Status = "idle" | "sending" | "sent" | "error"
 
-type FormStatus = "idle" | "submitting" | "success" | "error"
+const stages = ["Just an idea", "Prototype", "Live product", "Scaling"] as const
+const timelines = ["Under a month", "1–3 months", "Ongoing"] as const
+
+const firstMove: Record<string, string> = {
+  mvp: "Start with one workflow your first users can't live without, then put it live before adding anything else.",
+  ai: "Map where the manual work actually happens, then automate the highest-volume step with a human checking the output.",
+  erp: "Write down how the institution really runs (grading, calendars, approvals) before configuring a single module.",
+  gtm: "Pick one country and one buyer persona, then test pricing and positioning with ten real conversations.",
+}
+const stageNote: Record<(typeof stages)[number], string> = {
+  "Just an idea": "At the idea stage, the scope document matters more than the code. That's where I'd spend week one.",
+  Prototype: "With a prototype, I'd keep what users already like and rebuild what won't survive real traffic.",
+  "Live product": "With a live product, I'd look at the data first: where users drop off is the roadmap.",
+  Scaling: "When scaling, I'd review the data model, infra and release process before adding features.",
+}
+
+function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={cn(
+        "rounded-full border px-3.5 py-1.5 text-[13px] transition-all",
+        on ? "border-accent bg-accent/15 text-paper" : "hairline text-paper-mute hover:border-paper/30 hover:text-paper",
+      )}
+    >
+      {children}
+    </button>
+  )
+}
 
 export default function Contact() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const formRef = useRef<HTMLDivElement>(null)
-  const socialRef = useRef<HTMLDivElement>(null)
-  const successRef = useRef<HTMLDivElement>(null)
+  const [need, setNeed] = useState<string>("")
+  const [stage, setStage] = useState<(typeof stages)[number] | "">("")
+  const [timeline, setTimeline] = useState<(typeof timelines)[number] | "">("")
 
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [message, setMessage] = useState("")
-  const [status, setStatus] = useState<FormStatus>("idle")
-  const [errorMsg, setErrorMsg] = useState("")
-  const [touched, setTouched] = useState({ name: false, email: false, message: false })
+  const [status, setStatus] = useState<Status>("idle")
+  const [error, setError] = useState("")
+  const [copied, setCopied] = useState(false)
+  const msgRef = useRef<HTMLTextAreaElement>(null)
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  const svc = services.find((s) => s.id === need)
+  const plan = useMemo(() => {
+    if (!svc) return null
+    return [firstMove[svc.id], stage ? stageNote[stage] : null].filter(Boolean) as string[]
+  }, [svc, stage])
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".form-input",
-        { opacity: 0, x: -50 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          scrollTrigger: { trigger: formRef.current, start: "top 80%" },
-        },
-      )
-
-      gsap.fromTo(
-        ".social-icon",
-        { opacity: 0, scale: 0.5, y: 20 },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          scrollTrigger: { trigger: socialRef.current, start: "top 80%" },
-        },
-      )
+  const applyBrief = () => {
+    const brief = [
+      svc ? `I need: ${svc.title}` : "",
+      stage ? `Stage: ${stage}` : "",
+      timeline ? `Timeline: ${timeline}` : "",
+    ].filter(Boolean)
+    setMessage([...brief, "", "About the project: "].join("\n"))
+    requestAnimationFrame(() => {
+      const el = msgRef.current
+      if (!el) return
+      el.scrollIntoView({ behavior: "smooth", block: "center" })
+      el.focus()
+      el.setSelectionRange(el.value.length, el.value.length)
     })
+  }
 
-    return () => ctx.revert()
-  }, [])
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 
-  useEffect(() => {
-    if (status === "success" && successRef.current) {
-      gsap.fromTo(
-        successRef.current,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" },
-      )
-      gsap.fromTo(
-        ".success-check",
-        { scale: 0, rotation: -180 },
-        { scale: 1, rotation: 0, duration: 0.6, delay: 0.2, ease: "back.out(2)" },
-      )
-      gsap.fromTo(
-        ".success-text",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.4, delay: 0.5, stagger: 0.1 },
-      )
-    }
-  }, [status])
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setTouched({ name: true, email: true, message: true })
-
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setErrorMsg("All fields are required.")
+    if (!name.trim() || !emailOk || !message.trim()) {
+      setError(!emailOk && email ? "That email address doesn't look right." : "Please fill in your name, email and a message.")
       setStatus("error")
       return
     }
-    if (!emailValid) {
-      setErrorMsg("Please enter a valid email address.")
-      setStatus("error")
-      return
-    }
-
-    setStatus("submitting")
-    setErrorMsg("")
-
+    setStatus("sending")
+    setError("")
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || ""
-
-      const formData = new FormData()
-      formData.append("access_key", accessKey)
-      formData.append("subject", `New Portfolio Contact from ${name.trim()}`)
-      formData.append("from_name", "MuluxLabs Portfolio")
-      formData.append("name", name.trim())
-      formData.append("email", email.trim())
-      formData.append("message", message.trim())
-
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      })
-
-      const data = await response.json()
-
-      if (response.ok && data.success) {
-        setStatus("success")
-        gsap.to(".submit-btn", { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 })
+      const fd = new FormData(e.currentTarget)
+      fd.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "")
+      fd.append("subject", `Portfolio enquiry from ${name.trim()}${svc ? ` (${svc.title})` : ""}`)
+      fd.append("from_name", "Portfolio contact form")
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.success) {
+        setStatus("sent")
       } else {
-        setErrorMsg(data.message || "Failed to send message. Please try again.")
+        setError(data.message || "Couldn't send right now. Please email me directly.")
         setStatus("error")
       }
     } catch {
-      setErrorMsg("Network error. Please check your connection and try again.")
+      setError("Network problem. Please try again or email me directly.")
       setStatus("error")
     }
   }
 
-  const resetForm = () => {
-    setName("")
-    setEmail("")
-    setMessage("")
-    setStatus("idle")
-    setErrorMsg("")
-    setTouched({ name: false, email: false, message: false })
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(profile.email)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1600)
   }
 
+  const input =
+    "w-full rounded-xl border hairline bg-ink-850 px-4 py-3 text-[15px] text-paper outline-none transition-colors placeholder:text-paper-mute/70 focus:border-accent/60"
+
   return (
-    <section id="contact" ref={sectionRef} className="py-32 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-light mb-6">
-            Get In <span className="text-blue-400">Touch</span>
-          </h2>
-          <p className="text-slate-400 text-lg text-balance">
-            {"Have a project in mind or just want to connect? Drop me a message -- I'd love to hear from you."}
-          </p>
+    <section id="contact" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+      <div data-reveal className="mb-14">
+        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">
+          <span className="text-accent">{gallery.length ? "07" : "06"}</span>
+          <span className="h-px w-8 bg-paper/20" />
+          Contact
+        </p>
+        <h2 className="mt-4 max-w-4xl font-serif text-[2.8rem] leading-[1] text-paper sm:text-7xl">
+          Tell me what you&apos;re building.{" "}
+          <em className="text-accent">I&apos;ll tell you what I&apos;d do first.</em>
+        </h2>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr]">
+        {/* Brief builder */}
+        <div data-reveal className="rounded-3xl border hairline bg-ink-900 p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">30-second brief</p>
+          <div className="mt-6 space-y-6">
+            <fieldset>
+              <legend className="mb-3 text-sm text-paper">What do you need?</legend>
+              <div className="flex flex-wrap gap-2">
+                {services.map((s) => (
+                  <Chip key={s.id} on={need === s.id} onClick={() => setNeed(need === s.id ? "" : s.id)}>
+                    {s.title}
+                  </Chip>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-3 text-sm text-paper">Where are you now?</legend>
+              <div className="flex flex-wrap gap-2">
+                {stages.map((s) => (
+                  <Chip key={s} on={stage === s} onClick={() => setStage(stage === s ? "" : s)}>
+                    {s}
+                  </Chip>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-3 text-sm text-paper">Timeline</legend>
+              <div className="flex flex-wrap gap-2">
+                {timelines.map((s) => (
+                  <Chip key={s} on={timeline === s} onClick={() => setTimeline(timeline === s ? "" : s)}>
+                    {s}
+                  </Chip>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div className="mt-8 min-h-[9rem] rounded-2xl border border-dashed border-paper/15 p-5">
+            {plan ? (
+              <div key={need + stage} className="fade-up">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">Where I&apos;d start</p>
+                {plan.map((p) => (
+                  <p key={p} className="mt-3 text-[15px] leading-relaxed text-paper">
+                    {p}
+                  </p>
+                ))}
+                <button
+                  type="button"
+                  onClick={applyBrief}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent"
+                >
+                  Use this brief <ArrowUpRight className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <p className="text-[14px] leading-relaxed text-paper-mute">
+                Pick what you need and I&apos;ll show you how I&apos;d approach it. Then send it as your message, already
+                filled in.
+              </p>
+            )}
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Contact Form */}
-          <div ref={formRef} className="relative">
-            {/* Success Overlay */}
-            {status === "success" && (
-              <div
-                ref={successRef}
-                className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-slate-900/95 backdrop-blur-md border border-blue-500/30"
+        {/* Form */}
+        <div data-reveal style={{ "--d": "90ms" } as React.CSSProperties} className="relative rounded-3xl border hairline bg-ink-900 p-6 sm:p-8">
+          {status === "sent" ? (
+            <div className="fade-up flex h-full min-h-[24rem] flex-col items-center justify-center text-center">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-accent/15 text-accent">
+                <Check className="h-7 w-7" />
+              </span>
+              <h3 className="mt-6 font-serif text-3xl text-paper">Message received.</h3>
+              <p className="mt-3 max-w-sm text-paper-dim">
+                Thanks, {name.split(" ")[0] || "there"}. I read every message myself and usually reply within one to two
+                working days.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus("idle")
+                  setName("")
+                  setEmail("")
+                  setMessage("")
+                }}
+                className="mt-8 text-sm text-paper-mute underline-offset-4 hover:text-paper hover:underline"
               >
-                <div className="text-center px-8">
-                  <button
-                    onClick={resetForm}
-                    className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
-                    aria-label="Close success message"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-
-                  <div className="success-check inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-500/15 border-2 border-emerald-400/60 mb-8 shadow-lg shadow-emerald-500/10">
-                    <CheckCircle2 className="w-12 h-12 text-emerald-400" />
-                  </div>
-
-                  <h3 className="success-text text-2xl font-semibold text-white mb-4">
-                    Thank You for Reaching Out
-                  </h3>
-                  <p className="success-text text-slate-300 leading-relaxed mb-2 text-balance">
-                    Your message has been received successfully. We will review your requirements and get back to you
-                    shortly.
-                  </p>
-                  <p className="success-text text-slate-500 text-sm mb-4 text-balance">
-                    Expect a response within 1-2 working days. We appreciate your trust in MuluxLabs.
-                  </p>
-
-                  <div className="success-text flex items-center justify-center gap-2 text-xs text-slate-600 mb-8">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>Your message has been delivered to our team</span>
-                  </div>
-
-                  <Button
-                    onClick={resetForm}
-                    className="success-text bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white rounded-xl px-8 py-3 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
-                  >
-                    Send Another Message
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              {/* Error Banner */}
-              {status === "error" && errorMsg && (
-                <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
-                  <AlertCircle className="w-5 h-5 shrink-0" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
-              <div className="form-input">
-                <label htmlFor="contact-name" className="block text-sm text-slate-400 mb-2">
-                  Full Name <span className="text-red-400">*</span>
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={submit} noValidate className="space-y-4">
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm text-paper-dim">Name</span>
+                  <input name="name" value={name} onChange={(e) => setName(e.target.value)} className={input} autoComplete="name" placeholder="Your name" />
                 </label>
-                <Input
-                  id="contact-name"
-                  placeholder="Your full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onBlur={() => setTouched((p) => ({ ...p, name: true }))}
-                  required
-                  className={`bg-slate-900/50 border-slate-700 focus:border-blue-500 focus:ring-blue-500/20 text-white placeholder:text-slate-500 h-12 ${touched.name && !name.trim() ? "border-red-500/60" : ""}`}
-                />
-                {touched.name && !name.trim() && (
-                  <p className="text-red-400 text-xs mt-1">Name is required.</p>
-                )}
-              </div>
-
-              <div className="form-input">
-                <label htmlFor="contact-email" className="block text-sm text-slate-400 mb-2">
-                  Email Address <span className="text-red-400">*</span>
+                <label className="block">
+                  <span className="mb-2 block text-sm text-paper-dim">Email</span>
+                  <input
+                    name="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={input}
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                  />
                 </label>
-                <Input
-                  id="contact-email"
-                  type="email"
-                  placeholder="your.email@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onBlur={() => setTouched((p) => ({ ...p, email: true }))}
-                  required
-                  className={`bg-slate-900/50 border-slate-700 focus:border-blue-500 focus:ring-blue-500/20 text-white placeholder:text-slate-500 h-12 ${touched.email && (!email.trim() || !emailValid) ? "border-red-500/60" : ""}`}
-                />
-                {touched.email && !email.trim() && (
-                  <p className="text-red-400 text-xs mt-1">Email is required.</p>
-                )}
-                {touched.email && email.trim() && !emailValid && (
-                  <p className="text-red-400 text-xs mt-1">Please enter a valid email address.</p>
-                )}
               </div>
-
-              <div className="form-input">
-                <label htmlFor="contact-message" className="block text-sm text-slate-400 mb-2">
-                  Message <span className="text-red-400">*</span>
-                </label>
-                <Textarea
-                  id="contact-message"
-                  placeholder="Tell me about your project, question, or just say hello..."
-                  rows={6}
+              <label className="block">
+                <span className="mb-2 block text-sm text-paper-dim">Message</span>
+                <textarea
+                  ref={msgRef}
+                  name="message"
+                  rows={7}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  onBlur={() => setTouched((p) => ({ ...p, message: true }))}
-                  required
-                  className={`bg-slate-900/50 border-slate-700 focus:border-blue-500 focus:ring-blue-500/20 text-white placeholder:text-slate-500 resize-none ${touched.message && !message.trim() ? "border-red-500/60" : ""}`}
+                  className={cn(input, "resize-none leading-relaxed")}
+                  placeholder="What are you building, and what's in the way?"
                 />
-                {touched.message && !message.trim() && (
-                  <p className="text-red-400 text-xs mt-1">Message is required.</p>
-                )}
-              </div>
-
-              <div className="form-input">
-                <Button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="submit-btn w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white h-12 rounded-xl font-medium shadow-lg hover:shadow-blue-500/25 transition-all duration-300 disabled:opacity-50"
-                >
-                  {status === "submitting" ? (
-                    <div className="flex items-center">
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                      Sending...
-                    </div>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4 mr-2" />
-                      Send Message
-                    </>
-                  )}
-                </Button>
-              </div>
+              </label>
+              {status === "error" && error && (
+                <p className="flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert">
+                  <AlertCircle className="h-4 w-4 shrink-0" /> {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-paper py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-accent disabled:opacity-60"
+              >
+                {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {status === "sending" ? "Sending…" : "Send message"}
+              </button>
             </form>
-          </div>
-
-          {/* Contact Info & Social */}
-          <div className="space-y-8">
-            <div className="p-8 rounded-2xl bg-slate-900/50 backdrop-blur-sm border border-slate-800">
-              <h3 className="text-2xl font-semibold mb-6 text-white">{"Let's Connect"}</h3>
-              <div className="space-y-5">
-                <a
-                  href="mailto:legesse.mulubrhan@gmail.com"
-                  className="flex items-center text-slate-400 hover:text-blue-400 transition-colors group"
-                >
-                  <Mail className="w-5 h-5 mr-3 text-blue-400 group-hover:scale-110 transition-transform" />
-                  <span>legesse.mulubrhan@gmail.com</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/mulubrhan-legesse/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-slate-400 hover:text-blue-400 transition-colors group"
-                >
-                  <Linkedin className="w-5 h-5 mr-3 text-blue-400 group-hover:scale-110 transition-transform" />
-                  <span>linkedin.com/in/mulubrhan-legesse</span>
-                </a>
-                <a
-                  href="https://github.com/muluxlabs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-slate-400 hover:text-blue-400 transition-colors group"
-                >
-                  <Github className="w-5 h-5 mr-3 text-blue-400 group-hover:scale-110 transition-transform" />
-                  <span>github.com/muluxlabs</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Response time card */}
-            <div className="p-6 rounded-2xl bg-slate-900/30 border border-slate-800/50">
-              <p className="text-slate-500 text-sm leading-relaxed">
-                <span className="text-slate-300 font-medium">Response Time:</span>{" "}
-                I typically respond within 1-2 working days. For urgent inquiries, feel free to reach out directly via
-                LinkedIn.
-              </p>
-            </div>
-
-            {/* Social Links */}
-            <div ref={socialRef} className="flex justify-center gap-6">
-              {[
-                { icon: Github, href: "https://github.com/muluxlabs", color: "hover:text-slate-300", label: "GitHub" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/mulubrhan-legesse/",
-                  color: "hover:text-blue-400",
-                  label: "LinkedIn",
-                },
-                {
-                  icon: Mail,
-                  href: "mailto:legesse.mulubrhan@gmail.com",
-                  color: "hover:text-emerald-400",
-                  label: "Email",
-                },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className={`social-icon p-4 rounded-full bg-slate-900/50 border border-slate-800 text-slate-400 ${social.color} transition-all duration-300 hover:scale-110 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <social.icon className="w-6 h-6" />
-                </a>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
       </div>
+
+      {/* Direct lines */}
+      <div data-reveal className="mt-6 grid gap-px overflow-hidden rounded-3xl border hairline bg-paper/[0.07] sm:grid-cols-2 lg:grid-cols-4">
+        <button type="button" onClick={copyEmail} className="group flex items-center justify-between gap-3 bg-ink p-5 text-left transition-colors hover:bg-ink-900">
+          <span>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">Email</span>
+            <span className="mt-1 block break-all text-sm text-paper">{profile.email}</span>
+          </span>
+          {copied ? <Check className="h-4 w-4 shrink-0 text-accent" /> : <Copy className="h-4 w-4 shrink-0 text-paper-mute group-hover:text-accent" />}
+        </button>
+        {[
+          { label: "LinkedIn", value: "in/mulubrhan-legesse", href: links.linkedin, icon: Linkedin },
+          { label: "GitHub", value: "muluxlabs", href: links.github, icon: Github },
+          ...(links.upwork ? [{ label: "Upwork", value: "Hire me on Upwork", href: links.upwork, icon: ArrowUpRight }] : []),
+        ].map((l) => (
+          <a
+            key={l.label}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-3 bg-ink p-5 transition-colors hover:bg-ink-900"
+          >
+            <span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">{l.label}</span>
+              <span className="mt-1 block text-sm text-paper">{l.value}</span>
+            </span>
+            <l.icon className="h-4 w-4 text-paper-mute group-hover:text-accent" />
+          </a>
+        ))}
+        {(links.cvBuilder || links.cvBusiness) && (
+          <div className="flex flex-col justify-center gap-1 bg-ink p-5">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">Download CV</span>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {links.cvBuilder && (
+                <a href={links.cvBuilder} download className="inline-flex items-center gap-1 text-paper hover:text-accent">
+                  <Download className="h-3.5 w-3.5" /> Engineering
+                </a>
+              )}
+              {links.cvBusiness && (
+                <a href={links.cvBusiness} download className="inline-flex items-center gap-1 text-paper hover:text-accent">
+                  <Download className="h-3.5 w-3.5" /> Business
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+      <p className="mt-4 text-center text-[13px] text-paper-mute">
+        Based in Addis Ababa (UTC+3): working hours overlap with Europe, the Gulf and India.
+      </p>
     </section>
   )
 }
