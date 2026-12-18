@@ -1,122 +1,35 @@
-"use client"
-
-import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-
-gsap.registerPlugin(ScrollTrigger)
+import { links, profile } from "@/lib/content"
 
 export default function Footer() {
-  const footerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        footerRef.current,
-        {
-          opacity: 0,
-          y: 60,
-          filter: "blur(10px)",
-        },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: 1,
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 90%",
-          },
-        },
-      )
-    })
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <footer ref={footerRef} className="relative py-16 px-6 border-t border-slate-800">
-      {/* Floating particles background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 left-10 w-2 h-2 bg-blue-400 rounded-full opacity-60 animate-pulse"></div>
-        <div
-          className="absolute top-20 right-20 w-1 h-1 bg-cyan-400 rounded-full opacity-80 animate-pulse"
-          style={{ animationDelay: "1s" }}
-        ></div>
-        <div
-          className="absolute bottom-20 left-1/4 w-1.5 h-1.5 bg-purple-400 rounded-full opacity-70 animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-        <div
-          className="absolute bottom-10 right-1/3 w-1 h-1 bg-pink-400 rounded-full opacity-60 animate-pulse"
-          style={{ animationDelay: "0.5s" }}
-        ></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* About Column */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-light text-white tracking-wide">
-              <span className="text-blue-400">M</span>ulux<span className="text-cyan-400">Labs</span>
-            </h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Software Engineer specializing in AI, SaaS, ERP Implementation, and Full-Stack Development. Building
-              innovative digital solutions that drive real-world impact.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-medium text-white">Quick Links</h4>
-            <div className="flex flex-col space-y-2">
-              {["Home", "About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => {
-                    const id = item === "Skills" ? "about" : item.toLowerCase()
-                    const element = document.getElementById(id)
-                    if (element) {
-                      element.scrollIntoView({ behavior: "smooth" })
-                    }
-                  }}
-                  className="text-slate-400 hover:text-blue-400 transition-colors duration-300 text-sm text-left"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Services */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-medium text-white">Services</h4>
-            <div className="flex flex-col space-y-2">
-              {["Full-Stack Development", "Python & AI Solutions", "ERP Implementation", "B2B Digital Transformation"].map(
-                (service) => (
-                  <span key={service} className="text-slate-400 text-sm">
-                    {service}
-                  </span>
-                ),
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Section */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-slate-400 text-sm">
-            Built by <span className="text-blue-400">Mulubrhan Legesse</span> |{" "}
-            <a
-              href="https://muluxlabs.github.io/Portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-400 hover:text-cyan-300 transition-colors"
-            >
-              MuluxLabs
-            </a>
+    <footer className="relative mt-10 overflow-hidden border-t hairline">
+      <div className="mx-auto max-w-page px-5 pb-10 pt-20 sm:px-8">
+        <p className="font-serif text-[clamp(3rem,11vw,10rem)] leading-[0.85] tracking-tight text-paper/[0.92]">
+          Mulubrhan
+          <br />
+          <em className="text-accent">Legesse.</em>
+        </p>
+        <div className="mt-14 flex flex-col gap-6 border-t hairline pt-6 text-[13px] text-paper-mute md:flex-row md:items-center md:justify-between">
+          <p>
+            {profile.location} · <a href={`mailto:${profile.email}`} className="hover:text-paper">{profile.email}</a>
           </p>
-          <p className="text-slate-500 text-sm">{`© ${new Date().getFullYear()} MuluxLabs. All rights reserved.`}</p>
+          <div className="flex flex-wrap gap-5">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+              LinkedIn
+            </a>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+              GitHub
+            </a>
+            {links.upwork && (
+              <a href={links.upwork} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+                Upwork
+              </a>
+            )}
+            <a href={links.source} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+              Built by me in Next.js & TypeScript. View source
+            </a>
+          </div>
+          <p className="font-mono text-[11px]">© {new Date().getFullYear()} · press Ctrl/⌘ K anywhere</p>
         </div>
       </div>
     </footer>

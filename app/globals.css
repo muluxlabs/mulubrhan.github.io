@@ -2,92 +2,206 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-inter: "Inter", sans-serif;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ------------------------------------------------------------------
+   Lens system
+   html[data-lens] is "builder" or "business". It is set before first
+   paint by an inline script in layout.tsx, so there's no flash.
+------------------------------------------------------------------- */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9be15d;
 }
 
 html {
+  --accent: #9be15d;
+  transition: --accent 0.6s ease;
   scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-lens="business"] {
+  --accent: #f5b544;
+}
+
+html[data-lens="builder"] .only-business,
+html[data-lens="business"] .only-builder {
+  display: none !important;
+}
+/* Swapped-in text fades up whenever it becomes visible. */
+.only-builder,
+.only-business {
+  animation: lens-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lens-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+/* Lens switch thumb is positioned purely by CSS, so it's right before hydration. */
+html[data-lens="business"] .lens-thumb {
+  transform: translateX(100%);
+}
+html[data-lens="builder"] .lens-label-builder,
+html[data-lens="business"] .lens-label-business {
+  color: #0c0d0b;
 }
 
 body {
-  font-family: var(--font-inter);
-  background: #020617;
-  color: white;
+  background: #0c0d0b;
+  color: #eeebe3;
   overflow-x: hidden;
+  font-feature-settings: "ss01", "cv11";
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #fff;
 }
 
-::-webkit-scrollbar-track {
-  background: #1e293b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+/* Scroll reveal: hidden only when JS is running (html.js), so content never stays invisible. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
 }
 
-/* Glassmorphism utilities */
-.glass {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+/* Subtle film grain + vignette: gives the dark background depth without images. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* Glow effects */
-.glow-blue {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+.hairline {
+  border-color: rgba(238, 235, 227, 0.09);
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+.dot-grid {
+  background-image: radial-gradient(rgba(238, 235, 227, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-/* Animation utilities */
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+/* Cursor spotlight on cards: --mx/--my set by the Spotlight component. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 60%
+  );
+}
+.spotlight:hover::after {
+  opacity: 1;
 }
 
-@keyframes float {
-  0%,
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
   100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
+    transform: scale(2.6);
+    opacity: 0;
   }
 }
-
-/* Text gradient */
-.text-gradient {
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.pulse-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse-ring 2.4s ease-out infinite;
 }
 
-/* Button hover effects */
-.btn-glow:hover {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
-  transform: translateY(-2px);
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-/* Form focus effects */
-.form-focus:focus {
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-  border-color: #3b82f6;
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0d0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #262923;
+  border-radius: 10px;
+  border: 2px solid #0c0d0b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html.js [data-reveal] {
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: lens-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Toolbox: dim the half the current lens isn't about */
+html[data-lens="builder"] .tool-business,
+html[data-lens="business"] .tool-builder {
+  opacity: 0.38;
 }
