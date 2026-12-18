@@ -51,16 +51,13 @@ export default function Translator() {
     <div
       ref={rootRef}
       data-reveal
-      className="mt-6 grid overflow-hidden rounded-3xl border hairline bg-ink-900 lg:grid-cols-[17rem_1fr]"
+      className="grid overflow-hidden rounded-2xl border hairline bg-card lg:grid-cols-[15rem_1fr]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <div className="border-b hairline p-6 lg:border-b-0 lg:border-r">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">The translation layer</p>
-        <p className="mt-3 text-sm leading-relaxed text-paper-dim">
-          The same work, explained twice: once for the engineers, once for the people who sign off.
-        </p>
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" role="tablist">
+        <p className="text-sm leading-relaxed text-fg-dim">Same work, said twice.</p>
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" role="tablist">
           {translations.map((t, k) => (
             <button
               key={t.context}
@@ -73,7 +70,7 @@ export default function Translator() {
               }}
               className={cn(
                 "relative shrink-0 overflow-hidden rounded-lg px-3 py-2 text-left text-[13px] transition-colors",
-                k === i ? "bg-ink-700 text-paper" : "text-paper-mute hover:text-paper",
+                k === i ? "bg-canvas-200 text-fg" : "text-fg-mute hover:text-fg",
               )}
             >
               {t.context}
@@ -91,21 +88,15 @@ export default function Translator() {
 
       <div className="flex flex-col justify-center gap-6 p-6 sm:p-10" aria-live="polite">
         <div>
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-builder/80">In the repo</p>
-          <p key={`b-${i}`} className="fade-up font-mono text-[15px] leading-relaxed text-paper/90 sm:text-base">
-            <span className="text-builder">$ </span>
+          <p className="hand mb-2 text-xl text-builder">to the engineers</p>
+          <p key={`b-${i}`} className="fade-up font-mono text-[14px] leading-relaxed text-fg-dim sm:text-[15px]">
             {item.builder}
           </p>
         </div>
-        <div className="flex items-center gap-3 text-paper-mute">
-          <span className="h-px flex-1 bg-paper/10" />
-          <ArrowDown className="h-4 w-4" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em]">said in the meeting</span>
-          <span className="h-px flex-1 bg-paper/10" />
-        </div>
+        <ArrowDown className="h-4 w-4 text-fg-mute" />
         <div className="min-h-[7.5rem] sm:min-h-[6rem]">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-business/80">In the boardroom</p>
-          <p className="font-serif text-2xl leading-snug text-paper sm:text-[1.75rem]">
+          <p className="hand mb-2 text-xl text-business">to the people who sign off</p>
+          <p className="font-serif text-2xl leading-snug text-fg sm:text-[1.75rem]">
             {typed}
             <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-[2px] animate-pulse bg-business" />
           </p>

@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import { Caveat, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import { links, profile } from "@/lib/content"
 import "./globals.css"
 
@@ -12,6 +12,7 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
   display: "swap",
 })
+const hand = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-hand", display: "swap" })
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" })
 
 const description =
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0c0d0b",
+  themeColor: "#f3eee5",
 }
 
 // Runs before first paint: restores the visitor's lens and marks JS as available.
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-lens="builder"
       suppressHydrationWarning
-      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

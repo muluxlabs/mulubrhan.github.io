@@ -3,10 +3,9 @@ import MarketsMap from "@/components/markets-map"
 
 export default function Markets() {
   return (
-    <section id="map" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+    <section id="map" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
       <SectionHead
-        index="03"
-        label="Ground covered"
+        label="ground covered"
         title={
           <>
             Seven countries.
@@ -15,8 +14,7 @@ export default function Markets() {
           </>
         }
       >
-        I&apos;ve worked these markets on the ground, not from a spreadsheet: deployments, demos, local hires and
-        leadership-level meetings. Hover or tap a point to see what happened there.
+        Worked on the ground, not from a spreadsheet. Tap a point.
       </SectionHead>
       <MarketsMap />
     </section>
