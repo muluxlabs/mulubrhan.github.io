@@ -3,9 +3,7 @@
 import { useEffect } from "react"
 
 /**
- * One observer for the whole page:
- *  - adds .is-in to [data-reveal] elements as they scroll into view
- *  - feeds cursor position to .spotlight cards (CSS draws the glow)
+ * Adds .is-in to [data-reveal] elements as they scroll into view.
  */
 export default function Effects() {
   useEffect(() => {
@@ -30,19 +28,9 @@ export default function Effects() {
     })
     mo.observe(document.body, { childList: true, subtree: true })
 
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement | null)?.closest?.(".spotlight") as HTMLElement | null
-      if (!card) return
-      const r = card.getBoundingClientRect()
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`)
-      card.style.setProperty("--my", `${e.clientY - r.top}px`)
-    }
-    window.addEventListener("pointermove", onMove, { passive: true })
-
     return () => {
       io.disconnect()
       mo.disconnect()
-      window.removeEventListener("pointermove", onMove)
     }
   }, [])
   return null

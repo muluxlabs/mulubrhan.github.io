@@ -100,18 +100,18 @@ export default function CommandPalette() {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-ink/70 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-start justify-center bg-canvas/70 px-4 pt-[14vh] backdrop-blur-sm"
           onMouseDown={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Command menu"
         >
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl border hairline bg-ink-850 shadow-2xl shadow-black/60"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border hairline bg-card shadow-2xl shadow-black/60"
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b hairline px-4">
-              <Search className="h-4 w-4 text-paper-mute" />
+              <Search className="h-4 w-4 text-fg-mute" />
               <input
                 ref={inputRef}
                 value={q}
@@ -126,13 +126,13 @@ export default function CommandPalette() {
                   } else if (e.key === "Enter") run(filtered[idx])
                 }}
                 placeholder="Jump to, switch lens, copy email…"
-                className="h-14 flex-1 bg-transparent text-[15px] text-paper outline-none placeholder:text-paper-mute"
+                className="h-14 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-mute"
                 aria-label="Search commands"
               />
-              <kbd className="rounded border hairline px-1.5 py-0.5 font-mono text-[10px] text-paper-mute">esc</kbd>
+              <kbd className="rounded border hairline px-1.5 py-0.5 font-mono text-[10px] text-fg-mute">esc</kbd>
             </div>
             <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
-              {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-paper-mute">Nothing matches.</li>}
+              {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-fg-mute">Nothing matches.</li>}
               {filtered.map((item, i) => (
                 <li key={item.id} role="option" aria-selected={i === idx}>
                   <button
@@ -141,12 +141,12 @@ export default function CommandPalette() {
                     onClick={() => run(item)}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
-                      i === idx ? "bg-ink-700 text-paper" : "text-paper-dim",
+                      i === idx ? "bg-canvas-300 text-fg" : "text-fg-dim",
                     )}
                   >
-                    <item.icon className={cn("h-4 w-4", i === idx ? "text-accent" : "text-paper-mute")} />
+                    <item.icon className={cn("h-4 w-4", i === idx ? "text-accent" : "text-fg-mute")} />
                     <span className="text-sm">{item.label}</span>
-                    <span className="ml-auto truncate text-xs text-paper-mute">{item.hint}</span>
+                    <span className="ml-auto truncate text-xs text-fg-mute">{item.hint}</span>
                     {i === idx && <ArrowRight className="h-3.5 w-3.5 text-accent" />}
                   </button>
                 </li>
@@ -158,7 +158,7 @@ export default function CommandPalette() {
       <div
         aria-live="polite"
         className={cn(
-          "fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink shadow-xl transition-all duration-300",
+          "fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-canvas shadow-xl transition-all duration-300",
           toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
         )}
       >

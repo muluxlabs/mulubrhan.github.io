@@ -5,31 +5,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: {
-          DEFAULT: "#0c0d0b",
-          900: "#111310",
-          850: "#151713",
-          800: "#1b1d19",
-          700: "#262923",
-          600: "#3a3d36",
+        // Warm paper background
+        canvas: {
+          DEFAULT: "#f3eee5",
+          200: "#e9e2d5",
+          300: "#ddd4c4",
         },
-        paper: {
-          DEFAULT: "#eeebe3",
-          dim: "#b9b6ad",
-          mute: "#8c8a83",
+        card: "#faf7f1",
+        // Ink text
+        fg: {
+          DEFAULT: "#221d17",
+          dim: "#544c42",
+          mute: "#8a8174",
         },
-        // Lens accent: morphs between builder (green) and business (amber).
+        // Lens accent: morphs between builder (forest green) and business (terracotta).
         accent: "color-mix(in srgb, var(--accent) calc(<alpha-value> * 100%), transparent)",
-        builder: "#9be15d",
-        business: "#f5b544",
+        builder: "#2f6a4b",
+        business: "#b04f28",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       maxWidth: {
-        page: "76rem",
+        page: "72rem",
       },
     },
   },

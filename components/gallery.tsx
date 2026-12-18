@@ -47,7 +47,7 @@ function Tile({ item, onOpen, index }: { item: GalleryItem; onOpen: () => void; 
       type="button"
       onClick={onOpen}
       className={cn(
-        "fade-up group relative overflow-hidden rounded-2xl border hairline bg-ink-800 text-left",
+        "fade-up group relative overflow-hidden rounded-2xl border hairline bg-canvas-200 text-left",
         spanCls[item.span],
       )}
       style={{ animationDelay: `${index * 45}ms` }}
@@ -63,34 +63,34 @@ function Tile({ item, onOpen, index }: { item: GalleryItem; onOpen: () => void; 
           sizes={item.span === "wide" || item.span === "hero" ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
           className={cn(
             "object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]",
-            item.span === "hero" && "object-[50%_60%]",
+            item.span === "hero" && "object-[50%_88%]",
           )}
         />
       )}
 
       {item.type === "video" && !item.loop && (
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur">
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card/90 px-2.5 py-1 text-[11px] text-fg">
           <Play className="h-3 w-3 fill-current" /> Video
         </span>
       )}
       {item.loop && (
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur">
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card/90 px-2.5 py-1 text-[11px] text-fg">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" /> Live
         </span>
       )}
 
       {item.type === "video" && !item.loop && (
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-paper/90 text-ink shadow-xl transition-transform duration-300 group-hover:scale-110">
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-card/90 text-fg shadow-lg transition-transform duration-300 group-hover:scale-110">
             <Play className="h-5 w-5 translate-x-0.5 fill-current" />
           </span>
         </span>
       )}
 
-      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent p-4 pt-14 transition-all duration-500 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
-        <span className="block text-[13px] leading-snug text-paper sm:text-sm">{item.caption}</span>
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 pt-14 transition-all duration-500 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
+        <span className="block text-[13px] leading-snug text-white sm:text-sm">{item.caption}</span>
         {(item.place || item.date) && (
-          <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-paper-mute">
+          <span className="mt-1 block text-[11px] text-white/70">
             {[item.place, item.date].filter(Boolean).join(" · ")}
           </span>
         )}
@@ -136,10 +136,9 @@ export default function Gallery() {
   const cur = open !== null ? items[open] : null
 
   return (
-    <section id="gallery" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+    <section id="gallery" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
       <SectionHead
-        index="05"
-        label="Field notes"
+        label="field notes"
         title={
           <>
             Off the screen,
@@ -147,16 +146,12 @@ export default function Gallery() {
             <em className="text-accent">on the ground.</em>
           </>
         }
-      >
-        The trust a client feels in a meeting starts long before it. Here is some of the road: classrooms, conferences,
-        campuses and the people along the way.
-      </SectionHead>
+      />
 
       {/* Chapter selector */}
       <div data-reveal className="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Chapters">
-          {chapters.map((c, k) => {
-            const count = gallery.filter((g) => g.chapter === c.id).length
+          {chapters.map((c) => {
             return (
               <button
                 key={c.id}
@@ -165,21 +160,18 @@ export default function Gallery() {
                 aria-selected={chapter === c.id}
                 onClick={() => setChapter(c.id)}
                 className={cn(
-                  "group shrink-0 rounded-2xl border px-4 py-2.5 text-left transition-all",
-                  chapter === c.id ? "border-paper bg-paper text-ink" : "hairline text-paper-dim hover:border-paper/30 hover:text-paper",
+                  "group shrink-0 rounded-full border px-4 py-1.5 text-left transition-all",
+                  chapter === c.id ? "border-fg bg-fg text-canvas" : "hairline text-fg-dim hover:border-fg/30 hover:text-fg",
                 )}
               >
-                <span className={cn("block font-mono text-[10px]", chapter === c.id ? "text-ink/60" : "text-paper-mute")}>
-                  Ch. {k + 1} · {count}
-                </span>
-                <span className="block font-serif text-lg leading-tight">{c.title}</span>
+                <span className="block text-[14px]">{c.title}</span>
               </button>
             )
           })}
         </div>
       </div>
 
-      <p key={`intro-${chapter}`} className="fade-up mb-8 max-w-2xl text-[16px] leading-relaxed text-paper-dim">
+      <p key={`intro-${chapter}`} className="fade-up mb-8 max-w-2xl text-[16px] leading-relaxed text-fg-dim">
         {current?.intro}
       </p>
 
@@ -199,17 +191,17 @@ export default function Gallery() {
           className="group mt-10 flex w-full items-center justify-between gap-4 border-t hairline pt-6 text-left"
         >
           <span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-paper-mute">Next chapter</span>
-            <span className="mt-1 block font-serif text-3xl text-paper transition-colors group-hover:text-accent">{next.title}</span>
+            <span className="hand block text-xl text-fg-mute">next chapter</span>
+            <span className="mt-1 block font-serif text-3xl text-fg transition-colors group-hover:text-accent">{next.title}</span>
           </span>
-          <ArrowRight className="h-6 w-6 text-paper-mute transition-all group-hover:translate-x-1 group-hover:text-accent" />
+          <ArrowRight className="h-6 w-6 text-fg-mute transition-all group-hover:translate-x-1 group-hover:text-accent" />
         </button>
       )}
 
       {/* Lightbox */}
       {cur && (
         <div
-          className="fixed inset-0 z-[85] flex flex-col bg-ink/[0.97] backdrop-blur-md"
+          className="fixed inset-0 z-[85] flex flex-col bg-[#1c1813]/[0.97] backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label={cur.caption}
@@ -222,14 +214,14 @@ export default function Gallery() {
           }}
         >
           <div className="flex items-center justify-between px-5 py-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper-mute">
+            <span className="text-[13px] text-white/55">
               {current?.title} · {open! + 1}/{items.length}
             </span>
             <button
               type="button"
               aria-label="Close"
               onClick={() => setOpen(null)}
-              className="grid h-10 w-10 place-items-center rounded-full border hairline text-paper hover:bg-ink-700"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-[#f3eee5] hover:bg-white/10"
             >
               <X className="h-5 w-5" />
             </button>
@@ -258,9 +250,9 @@ export default function Gallery() {
                   priority
                 />
               )}
-              <p className="mt-4 max-w-xl text-center text-[15px] text-paper">{cur.caption}</p>
+              <p className="mt-4 max-w-xl text-center text-[15px] text-[#f3eee5]">{cur.caption}</p>
               {(cur.place || cur.date) && (
-                <p className="mt-1 font-mono text-[11px] text-paper-mute">{[cur.place, cur.date].filter(Boolean).join(" · ")}</p>
+                <p className="mt-1 text-[12px] text-white/55">{[cur.place, cur.date].filter(Boolean).join(" · ")}</p>
               )}
             </div>
 
@@ -273,7 +265,7 @@ export default function Gallery() {
                     e.stopPropagation()
                     step(-1)
                   }}
-                  className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border hairline text-paper hover:bg-ink-700 sm:grid"
+                  className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 text-[#f3eee5] hover:bg-white/10 sm:grid"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -284,7 +276,7 @@ export default function Gallery() {
                     e.stopPropagation()
                     step(1)
                   }}
-                  className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border hairline text-paper hover:bg-ink-700 sm:grid"
+                  className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 text-[#f3eee5] hover:bg-white/10 sm:grid"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

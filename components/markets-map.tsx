@@ -62,10 +62,10 @@ export default function MarketsMap() {
 
   return (
     <div ref={ref} data-reveal className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <div className="relative overflow-hidden rounded-3xl border hairline bg-ink-900">
+      <div className="relative overflow-hidden rounded-2xl border hairline bg-card">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of the markets and places in this career">
           {/* Graticule */}
-          <g stroke="rgba(238,235,227,.05)" strokeWidth="1">
+          <g stroke="rgba(34,29,23,.05)" strokeWidth="1">
             {Array.from({ length: 9 }, (_, i) => (
               <line key={`v${i}`} x1={(i * 10 + 2) * K} y1="0" x2={(i * 10 + 2) * K} y2={H} />
             ))}
@@ -73,8 +73,8 @@ export default function MarketsMap() {
               <line key={`h${i}`} x1="0" y1={i * 10 * K} x2={W} y2={i * 10 * K} />
             ))}
           </g>
-          <line x1="0" y1={LAT0 * K} x2={W} y2={LAT0 * K} stroke="rgba(238,235,227,.12)" strokeDasharray="2 6" />
-          <text x="8" y={LAT0 * K - 8} className="fill-paper-mute font-mono text-[10px]" opacity=".6">
+          <line x1="0" y1={LAT0 * K} x2={W} y2={LAT0 * K} stroke="rgba(34,29,23,.14)" strokeDasharray="2 6" />
+          <text x="8" y={LAT0 * K - 8} className="fill-fg-mute font-mono text-[10px]" opacity=".6">
             0° EQUATOR
           </text>
           {[
@@ -83,7 +83,7 @@ export default function MarketsMap() {
             ["INDIAN OCEAN", 520, 400],
             ["RED SEA", 360, 120],
           ].map(([t, x, y]) => (
-            <text key={t as string} x={x} y={y} className="fill-paper-mute font-mono text-[11px] tracking-[0.4em]" opacity=".35">
+            <text key={t as string} x={x} y={y} className="fill-fg-mute font-mono text-[11px] tracking-[0.4em]" opacity=".35">
               {t}
             </text>
           ))}
@@ -98,7 +98,7 @@ export default function MarketsMap() {
                   d={arc(hq, p)}
                   pathLength={1}
                   stroke="var(--accent)"
-                  strokeOpacity={sel === p.id ? 0.95 : 0.28}
+                  strokeOpacity={sel === p.id ? 0.9 : 0.35}
                   strokeDasharray="1"
                   strokeDashoffset={drawn ? 0 : 1}
                   style={{ transition: `stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) ${i * 120}ms, stroke-opacity .3s` }}
@@ -106,7 +106,7 @@ export default function MarketsMap() {
               ))}
             <path
               d={arc(home, places.find((p) => p.id === "mumbai")!)}
-              stroke="rgba(238,235,227,.35)"
+              stroke="rgba(34,29,23,.4)"
               strokeDasharray="3 6"
             />
           </g>
@@ -130,13 +130,12 @@ export default function MarketsMap() {
                 onFocus={() => setSel(p.id)}
               >
                 <circle cx={x} cy={y} r="18" fill="transparent" />
-                {(on || p.kind === "home") && <circle cx={x} cy={y} r="6" fill="var(--accent)" className="pulse-ring" />}
                 <circle
                   cx={x}
                   cy={y}
                   r={big ? 6 : 4.5}
-                  fill={on ? "var(--accent)" : p.kind === "visit" ? "#eeebe3" : "#0c0d0b"}
-                  stroke={p.kind === "visit" ? "#eeebe3" : "var(--accent)"}
+                  fill={on ? "var(--accent)" : p.kind === "visit" ? "#221d17" : "#faf7f1"}
+                  stroke={p.kind === "visit" ? "#221d17" : "var(--accent)"}
                   strokeWidth="1.6"
                   style={{ transition: "fill .3s" }}
                 />
@@ -144,7 +143,7 @@ export default function MarketsMap() {
                   x={x + dx}
                   y={y + dy}
                   textAnchor={anchor}
-                  className={cn("font-mono text-[12px] transition-all", on ? "fill-paper" : "fill-paper-mute")}
+                  className={cn("font-mono text-[12px] transition-all", on ? "fill-fg" : "fill-fg-mute")}
                 >
                   {p.kind === "hq" || p.kind === "visit" ? p.city : p.country}
                 </text>
@@ -152,24 +151,24 @@ export default function MarketsMap() {
             )
           })}
         </svg>
-        <div className="pointer-events-none absolute bottom-4 left-5 flex flex-wrap gap-4 font-mono text-[10px] text-paper-mute">
+        <div className="pointer-events-none absolute bottom-4 left-5 flex flex-wrap gap-4 font-mono text-[10px] text-fg-mute">
           <span className="flex items-center gap-1.5">
             <span className="h-px w-5 bg-accent" /> regional remit
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-5 border-t border-dashed border-paper/40" /> 2026 trip
+            <span className="w-5 border-t border-dashed border-fg/40" /> 2026 trip
           </span>
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
-        <div key={current.id} className="fade-up rounded-3xl border hairline bg-ink-900 p-6" aria-live="polite">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">{kindLabel[current.kind]}</p>
-          <h3 className="mt-3 font-serif text-3xl text-paper">
+        <div key={current.id} className="fade-up rounded-2xl border hairline bg-card p-6" aria-live="polite">
+          <p className="hand text-xl text-accent">{kindLabel[current.kind].toLowerCase()}</p>
+          <h3 className="mt-3 font-serif text-3xl text-fg">
             {current.kind === "market" ? current.country : current.city}
           </h3>
-          <p className="text-sm text-paper-mute">{current.kind === "market" ? "Country market" : current.country}</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-paper-dim">{current.note}</p>
+          <p className="text-sm text-fg-mute">{current.kind === "market" ? "Country market" : current.country}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-fg-dim">{current.note}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {places.map((p) => (
@@ -179,7 +178,7 @@ export default function MarketsMap() {
               onClick={() => setSel(p.id)}
               className={cn(
                 "rounded-full border px-3 py-1 text-xs transition-colors",
-                sel === p.id ? "border-accent/60 bg-accent/10 text-paper" : "hairline text-paper-mute hover:text-paper",
+                sel === p.id ? "border-accent/60 bg-accent/10 text-fg" : "hairline text-fg-mute hover:text-fg",
               )}
             >
               {p.kind === "hq" || p.kind === "visit" ? p.city : p.country}

@@ -5,7 +5,6 @@ import Work from "@/components/work"
 import Markets from "@/components/markets"
 import Journey from "@/components/journey"
 import Gallery from "@/components/gallery"
-import Services from "@/components/services"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import CommandPalette from "@/components/command-palette"
@@ -24,7 +23,6 @@ export default function Home() {
         <Markets />
         <Journey />
         <Gallery />
-        <Services />
         <Contact />
       </main>
       <Footer />

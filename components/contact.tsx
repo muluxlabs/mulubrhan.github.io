@@ -2,14 +2,13 @@
 
 import type React from "react"
 import { useMemo, useRef, useState } from "react"
-import { AlertCircle, ArrowUpRight, Check, Copy, Download, Github, Linkedin, Loader2, Send } from "lucide-react"
-import { gallery, links, profile, services } from "@/lib/content"
+import { AlertCircle, ArrowUpRight, Check, Copy, Loader2, Send } from "lucide-react"
+import { links, profile, services } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
 const stages = ["Just an idea", "Prototype", "Live product", "Scaling"] as const
-const timelines = ["Under a month", "1–3 months", "Ongoing"] as const
 
 const firstMove: Record<string, string> = {
   mvp: "Start with one workflow your first users can't live without, then put it live before adding anything else.",
@@ -32,7 +31,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
       onClick={onClick}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-[13px] transition-all",
-        on ? "border-accent bg-accent/15 text-paper" : "hairline text-paper-mute hover:border-paper/30 hover:text-paper",
+        on ? "border-accent bg-accent/10 text-fg" : "hairline text-fg-mute hover:border-fg/30 hover:text-fg",
       )}
     >
       {children}
@@ -43,7 +42,6 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 export default function Contact() {
   const [need, setNeed] = useState<string>("")
   const [stage, setStage] = useState<(typeof stages)[number] | "">("")
-  const [timeline, setTimeline] = useState<(typeof timelines)[number] | "">("")
 
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -63,7 +61,6 @@ export default function Contact() {
     const brief = [
       svc ? `I need: ${svc.title}` : "",
       stage ? `Stage: ${stage}` : "",
-      timeline ? `Timeline: ${timeline}` : "",
     ].filter(Boolean)
     setMessage([...brief, "", "About the project: "].join("\n"))
     requestAnimationFrame(() => {
@@ -112,17 +109,13 @@ export default function Contact() {
   }
 
   const input =
-    "w-full rounded-xl border hairline bg-ink-850 px-4 py-3 text-[15px] text-paper outline-none transition-colors placeholder:text-paper-mute/70 focus:border-accent/60"
+    "w-full rounded-xl border hairline bg-card px-4 py-3 text-[15px] text-fg outline-none transition-colors placeholder:text-fg-mute/70 focus:border-accent/60"
 
   return (
-    <section id="contact" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
-      <div data-reveal className="mb-14">
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">
-          <span className="text-accent">{gallery.length ? "07" : "06"}</span>
-          <span className="h-px w-8 bg-paper/20" />
-          Contact
-        </p>
-        <h2 className="mt-4 max-w-4xl font-serif text-[2.8rem] leading-[1] text-paper sm:text-7xl">
+    <section id="contact" className="relative mx-auto max-w-page scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
+      <div data-reveal className="mb-12">
+        <p className="hand -rotate-1 text-2xl text-accent">say hello</p>
+        <h2 className="mt-2 max-w-3xl font-serif text-[2.5rem] leading-[1] text-fg sm:text-[3.6rem]">
           Tell me what you&apos;re building.{" "}
           <em className="text-accent">I&apos;ll tell you what I&apos;d do first.</em>
         </h2>
@@ -130,11 +123,10 @@ export default function Contact() {
 
       <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr]">
         {/* Brief builder */}
-        <div data-reveal className="rounded-3xl border hairline bg-ink-900 p-6 sm:p-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">30-second brief</p>
-          <div className="mt-6 space-y-6">
+        <div data-reveal className="rounded-2xl border hairline bg-card p-6 sm:p-8">
+          <div className="space-y-6">
             <fieldset>
-              <legend className="mb-3 text-sm text-paper">What do you need?</legend>
+              <legend className="mb-3 text-sm text-fg">What do you need?</legend>
               <div className="flex flex-wrap gap-2">
                 {services.map((s) => (
                   <Chip key={s.id} on={need === s.id} onClick={() => setNeed(need === s.id ? "" : s.id)}>
@@ -144,7 +136,7 @@ export default function Contact() {
               </div>
             </fieldset>
             <fieldset>
-              <legend className="mb-3 text-sm text-paper">Where are you now?</legend>
+              <legend className="mb-3 text-sm text-fg">Where are you now?</legend>
               <div className="flex flex-wrap gap-2">
                 {stages.map((s) => (
                   <Chip key={s} on={stage === s} onClick={() => setStage(stage === s ? "" : s)}>
@@ -153,53 +145,42 @@ export default function Contact() {
                 ))}
               </div>
             </fieldset>
-            <fieldset>
-              <legend className="mb-3 text-sm text-paper">Timeline</legend>
-              <div className="flex flex-wrap gap-2">
-                {timelines.map((s) => (
-                  <Chip key={s} on={timeline === s} onClick={() => setTimeline(timeline === s ? "" : s)}>
-                    {s}
-                  </Chip>
-                ))}
-              </div>
-            </fieldset>
           </div>
 
-          <div className="mt-8 min-h-[9rem] rounded-2xl border border-dashed border-paper/15 p-5">
+          <div className="mt-8 rounded-xl border border-dashed border-fg/15 p-5">
             {plan ? (
               <div key={need + stage} className="fade-up">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">Where I&apos;d start</p>
+                <p className="hand text-xl text-accent">where I&apos;d start</p>
                 {plan.map((p) => (
-                  <p key={p} className="mt-3 text-[15px] leading-relaxed text-paper">
+                  <p key={p} className="mt-3 text-[15px] leading-relaxed text-fg">
                     {p}
                   </p>
                 ))}
                 <button
                   type="button"
                   onClick={applyBrief}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-card transition-colors hover:bg-accent"
                 >
                   Use this brief <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
             ) : (
-              <p className="text-[14px] leading-relaxed text-paper-mute">
-                Pick what you need and I&apos;ll show you how I&apos;d approach it. Then send it as your message, already
-                filled in.
+              <p className="text-[14px] leading-relaxed text-fg-mute">
+                Pick what you need and I&apos;ll tell you where I&apos;d start.
               </p>
             )}
           </div>
         </div>
 
         {/* Form */}
-        <div data-reveal style={{ "--d": "90ms" } as React.CSSProperties} className="relative rounded-3xl border hairline bg-ink-900 p-6 sm:p-8">
+        <div data-reveal style={{ "--d": "90ms" } as React.CSSProperties} className="relative rounded-2xl border hairline bg-card p-6 sm:p-8">
           {status === "sent" ? (
             <div className="fade-up flex h-full min-h-[24rem] flex-col items-center justify-center text-center">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-accent/15 text-accent">
                 <Check className="h-7 w-7" />
               </span>
-              <h3 className="mt-6 font-serif text-3xl text-paper">Message received.</h3>
-              <p className="mt-3 max-w-sm text-paper-dim">
+              <h3 className="mt-6 font-serif text-3xl text-fg">Message received.</h3>
+              <p className="mt-3 max-w-sm text-fg-dim">
                 Thanks, {name.split(" ")[0] || "there"}. I read every message myself and usually reply within one to two
                 working days.
               </p>
@@ -211,7 +192,7 @@ export default function Contact() {
                   setEmail("")
                   setMessage("")
                 }}
-                className="mt-8 text-sm text-paper-mute underline-offset-4 hover:text-paper hover:underline"
+                className="mt-8 text-sm text-fg-mute underline-offset-4 hover:text-fg hover:underline"
               >
                 Send another
               </button>
@@ -221,11 +202,11 @@ export default function Contact() {
               <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-2 block text-sm text-paper-dim">Name</span>
+                  <span className="mb-2 block text-sm text-fg-dim">Name</span>
                   <input name="name" value={name} onChange={(e) => setName(e.target.value)} className={input} autoComplete="name" placeholder="Your name" />
                 </label>
                 <label className="block">
-                  <span className="mb-2 block text-sm text-paper-dim">Email</span>
+                  <span className="mb-2 block text-sm text-fg-dim">Email</span>
                   <input
                     name="email"
                     type="email"
@@ -238,26 +219,26 @@ export default function Contact() {
                 </label>
               </div>
               <label className="block">
-                <span className="mb-2 block text-sm text-paper-dim">Message</span>
+                <span className="mb-2 block text-sm text-fg-dim">Message</span>
                 <textarea
                   ref={msgRef}
                   name="message"
                   rows={7}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className={cn(input, "resize-none leading-relaxed")}
+                  className={cn(input, "resize-none bg-canvas/40 leading-relaxed")}
                   placeholder="What are you building, and what's in the way?"
                 />
               </label>
               {status === "error" && error && (
-                <p className="flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert">
+                <p className="flex items-center gap-2 rounded-xl border border-red-700/20 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
                   <AlertCircle className="h-4 w-4 shrink-0" /> {error}
                 </p>
               )}
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-paper py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-accent disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-fg py-3.5 text-[15px] font-medium text-card transition-colors hover:bg-accent disabled:opacity-60"
               >
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {status === "sending" ? "Sending…" : "Send message"}
@@ -268,54 +249,23 @@ export default function Contact() {
       </div>
 
       {/* Direct lines */}
-      <div data-reveal className="mt-6 grid gap-px overflow-hidden rounded-3xl border hairline bg-paper/[0.07] sm:grid-cols-2 lg:grid-cols-4">
-        <button type="button" onClick={copyEmail} className="group flex items-center justify-between gap-3 bg-ink p-5 text-left transition-colors hover:bg-ink-900">
-          <span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">Email</span>
-            <span className="mt-1 block break-all text-sm text-paper">{profile.email}</span>
-          </span>
-          {copied ? <Check className="h-4 w-4 shrink-0 text-accent" /> : <Copy className="h-4 w-4 shrink-0 text-paper-mute group-hover:text-accent" />}
+      <div data-reveal className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] text-fg-dim">
+        <button type="button" onClick={copyEmail} className="group inline-flex items-center gap-2 hover:text-fg">
+          {profile.email}
+          {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-3.5 w-3.5 text-fg-mute group-hover:text-accent" />}
         </button>
         {[
-          { label: "LinkedIn", value: "in/mulubrhan-legesse", href: links.linkedin, icon: Linkedin },
-          { label: "GitHub", value: "muluxlabs", href: links.github, icon: Github },
-          ...(links.upwork ? [{ label: "Upwork", value: "Hire me on Upwork", href: links.upwork, icon: ArrowUpRight }] : []),
+          { label: "LinkedIn", href: links.linkedin },
+          { label: "GitHub", href: links.github },
+          ...(links.upwork ? [{ label: "Upwork", href: links.upwork }] : []),
         ].map((l) => (
-          <a
-            key={l.label}
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-3 bg-ink p-5 transition-colors hover:bg-ink-900"
-          >
-            <span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">{l.label}</span>
-              <span className="mt-1 block text-sm text-paper">{l.value}</span>
-            </span>
-            <l.icon className="h-4 w-4 text-paper-mute group-hover:text-accent" />
+          <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 hover:text-fg">
+            {l.label}
+            <ArrowUpRight className="h-3.5 w-3.5 text-fg-mute group-hover:text-accent" />
           </a>
         ))}
-        {(links.cvBuilder || links.cvBusiness) && (
-          <div className="flex flex-col justify-center gap-1 bg-ink p-5">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-paper-mute">Download CV</span>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {links.cvBuilder && (
-                <a href={links.cvBuilder} download className="inline-flex items-center gap-1 text-paper hover:text-accent">
-                  <Download className="h-3.5 w-3.5" /> Engineering
-                </a>
-              )}
-              {links.cvBusiness && (
-                <a href={links.cvBusiness} download className="inline-flex items-center gap-1 text-paper hover:text-accent">
-                  <Download className="h-3.5 w-3.5" /> Business
-                </a>
-              )}
-            </div>
-          </div>
-        )}
+        <span className="text-fg-mute sm:ml-auto">Addis Ababa, UTC+3</span>
       </div>
-      <p className="mt-4 text-center text-[13px] text-paper-mute">
-        Based in Addis Ababa (UTC+3): working hours overlap with Europe, the Gulf and India.
-      </p>
     </section>
   )
 }

@@ -41,14 +41,14 @@ export function LensSwitch({ size = "md", className }: { size?: "sm" | "md"; cla
       role="group"
       aria-label="Choose how to read this page"
       className={cn(
-        "relative inline-grid grid-cols-2 rounded-full border hairline bg-ink-850/80 p-1 backdrop-blur",
+        "relative inline-grid grid-cols-2 rounded-full border hairline bg-card/80 p-1 backdrop-blur",
         sm ? "text-[11px]" : "text-sm",
         className,
       )}
     >
       <span
         aria-hidden
-        className="lens-thumb absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent shadow-[0_0_24px_-4px_var(--accent)] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+        className="lens-thumb absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
       />
       {(["builder", "business"] as const).map((l) => (
         <button
@@ -57,7 +57,7 @@ export function LensSwitch({ size = "md", className }: { size?: "sm" | "md"; cla
           aria-pressed={lens === l}
           onClick={() => set(l)}
           className={cn(
-            `lens-label-${l} relative z-10 rounded-full font-medium capitalize text-paper-dim transition-colors duration-300 hover:text-paper`,
+            `lens-label-${l} relative z-10 rounded-full font-medium capitalize text-fg-dim transition-colors duration-300 hover:text-fg`,
             sm ? "px-3 py-1" : "px-5 py-2",
           )}
         >
