@@ -270,6 +270,7 @@ export const journey: JourneyItem[] = [
 export const tools = ["Next.js", "TypeScript", "Node.js", "Python", "PostgreSQL", "AWS", "Docker", "LLM APIs", "HubSpot", "Figma"]
 
 export const certifications = [
+  { name: "ITEC: Higher Education Administration", url: "https://drive.google.com/file/d/17tMt4l5ugJ9WUlz3um9BFBTf3yqVV5ph/view" },
   { name: "ALX Back-End", url: "https://drive.google.com/file/d/1BVOzb_aSfIm0yKfBxxS_519TjaJxH2TI/view" },
   { name: "freeCodeCamp", url: "https://www.freecodecamp.org/certification/mulubrhan/responsive-web-design" },
   { name: "Coursera: Python", url: "https://www.coursera.org/account/accomplishments/certificate/49R8P5B2CF35" },
