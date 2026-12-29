@@ -1,7 +1,8 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Caveat, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import { Caveat, Inter, Instrument_Serif, JetBrains_Mono, Noto_Serif_Ethiopic } from "next/font/google"
 import { links, profile } from "@/lib/content"
+import { addisLight } from "@/lib/addis"
 import "./globals.css"
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
@@ -14,6 +15,8 @@ const serif = Instrument_Serif({
 })
 const hand = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-hand", display: "swap" })
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" })
+// Only for the name in its own script, so it isn't preloaded.
+const geez = Noto_Serif_Ethiopic({ subsets: ["ethiopic"], weight: "500", variable: "--font-geez", display: "swap", preload: false })
 
 const description =
   "Full-stack & AI engineer who has also opened a new market in sales. Mulubrhan Legesse builds products in Next.js, Node.js, Python and PostgreSQL, and knows the business they have to serve. Based in Addis Ababa, working worldwide."
@@ -59,8 +62,8 @@ export const viewport: Viewport = {
   themeColor: "#f3eee5",
 }
 
-// Runs before first paint: restores the visitor's lens and marks JS as available.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('lens');if(l==='business'||l==='builder')d.setAttribute('data-lens',l)}catch(e){}})()`
+// Runs before first paint: restores the visitor's lens, sets the Addis light and marks JS as available.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var l=localStorage.getItem('lens');if(l==='business'||l==='builder')d.setAttribute('data-lens',l)}catch(e){}try{d.setAttribute('data-light',(${addisLight.toString()})(Date.now()))}catch(e){}})()`
 
 const personLd = {
   "@context": "https://schema.org",
@@ -79,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-lens="builder"
       suppressHydrationWarning
-      className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable} ${geez.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

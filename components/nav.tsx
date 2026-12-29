@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { LensSwitch } from "@/components/lens"
+import Ink from "@/components/ink"
 import { links } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
@@ -55,7 +56,7 @@ export default function Nav() {
       >
         <nav className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-5 sm:px-8">
           <a href="#top" className="group flex items-center gap-2.5" aria-label="Back to top">
-            <span className="hand text-[1.7rem] text-fg transition-colors group-hover:text-accent">Mulubrhan</span>
+            <Ink name="latin" pen={1.7} className="w-28 text-fg transition-colors group-hover:text-accent" />
           </a>
 
           <div className="hidden items-center gap-1 lg:flex">

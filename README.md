@@ -6,6 +6,11 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS. No animation libraries; m
 ## What's on the page
 
 - **Builder ⇄ Business lens.** One switch re-reads the whole site: headline, case studies, journey lines and accent colour (forest green or terracotta). Both versions are server-rendered and toggled by CSS (`html[data-lens]`), so there's no flash and no extra JS.
+- **Addis light.** The paper follows the real sun over Addis Ababa: dawn, day, dusk, lamp-lit night (`lib/addis.ts`). Click the handwritten line in the hero to peek at another hour.
+- **Ethiopian clock.** Tap the time to see it, and the date, the way they're counted at home.
+- **Real handwriting.** The name is traced from pen on paper and writes itself (`components/ink.tsx`). The portrait turns over.
+- **First cup.** A sent message is answered with a poured coffee.
+- **Rally.** The ball on the footer line starts a table tennis game, first to five.
 - **Translation layer.** The same work explained once for engineers and once for decision-makers.
 - **Case viewer.** Featured projects with generative SVG covers.
 - **Markets map.** An interactive SVG of the seven countries and the places behind them.
@@ -20,6 +25,8 @@ Everything lives in [`lib/content.ts`](lib/content.ts): profile, links, case stu
 You shouldn't need to touch the components to update the site.
 
 - **Upwork / CV links:** fill in `links.upwork`, `links.cvBuilder`, `links.cvBusiness`. Buttons appear automatically.
+- **Back of the portrait:** add lines to `portrait.note` and `portrait.taken`.
+- **Handwritten gallery notes:** add `scribble: "..."` to any gallery entry.
 - **Gallery:** put the file in `public/gallery/`, then add an entry to the `gallery` array (pick a `chapter` and a `span`).
 
 ## Develop

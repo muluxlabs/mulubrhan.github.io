@@ -13,6 +13,8 @@ export type Lensed = { builder: string; business: string }
 export const profile = {
   name: "Mulubrhan Legesse",
   shortName: "Mulubrhan",
+  geez: "ሙሉብርሃን",
+  meaning: "full light",
   location: "Addis Ababa, Ethiopia",
   timezone: "Africa/Addis_Ababa",
   email: "legesse.mulubrhan@gmail.com",
@@ -42,6 +44,28 @@ export const hero = {
     business: "I opened Africa & the Middle East for a campus-ERP company: 200+ institutions, seven countries, the first local team.",
   } satisfies Lensed,
   now: "Now building Alga Alle & Yichalal.ai · just back from TISS Mumbai",
+}
+
+/** The printed photo in the hero. The back has a smaller photo taped on, and the story behind it. */
+export const portrait: { front: string; frontAlt: string; frontNote: string; photo: string; photoAlt: string; note: string[]; taken: string } = {
+  front: "/images/portrait-flags.jpg",
+  frontAlt: "Mulubrhan Legesse beside the Ethiopian flag at TISS, Mumbai",
+  frontNote: "other side: Mumbai, 2026. my flag was there because I was",
+  photo: "/gallery/graduation-gown.jpg",
+  photoAlt: "Mulubrhan in a graduation cap and gown",
+  note: [
+    "The first in my family to graduate.",
+    "A priest's son who went to India and came home a computer scientist.",
+  ],
+  taken: "graduation day",
+}
+
+/** The table tennis game hiding in the footer. */
+export const rally = {
+  invite: "fancy a rally?",
+  opponent: "Mulubrhan",
+  won: "You beat the Sports Fiesta 2024 winner. Take a screenshot.",
+  lost: "Sports Fiesta 2024 winner. Don't feel bad.",
 }
 
 export const stats = [
@@ -176,7 +200,7 @@ export type Place = {
 }
 
 export const places: Place[] = [
-  { id: "addis", city: "Addis Ababa", country: "Ethiopia", lon: 38.74, lat: 9.03, kind: "home", note: "Home. Yichalal.ai and Alga Alle are built here." },
+  { id: "addis", city: "Addis Ababa", country: "Ethiopia", lon: 38.74, lat: 9.03, kind: "home", note: "Home, and the biggest of the seven markets. At UniRP and now with my own companies, the goal is the same: solve real problems here, and build a business doing it." },
   { id: "nairobi", city: "Nairobi", country: "Kenya", lon: 36.82, lat: -1.29, kind: "market", note: "The first African deployment, at Mount Kenya University, and later a local rep." },
   { id: "kampala", city: "Kampala", country: "Uganda", lon: 32.58, lat: 0.35, kind: "market", note: "A local representative, hired and managed." },
   { id: "kigali", city: "Kigali", country: "Rwanda", lon: 30.06, lat: -1.94, kind: "market", note: "Universities engaged as part of the regional pipeline." },
@@ -239,7 +263,7 @@ export const journey: JourneyItem[] = [
     when: "2021 to 25",
     title: "B.Tech Computer Science",
     org: "Marwadi University, Rajkot",
-    line: "8.69 CGPA, SII Scholar, hackathon winner, table tennis champion.",
+    line: "The first in my family to graduate. 8.69 CGPA, SII Scholar, hackathon winner, table tennis champion.",
   },
 ]
 
@@ -271,6 +295,8 @@ export type GalleryItem = {
   src: string
   poster?: string
   caption: string
+  /** A short handwritten memory, shown under the open photo. */
+  scribble?: string
   place?: string
   date?: string
   chapter: string
@@ -326,6 +352,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "image",
     src: "/gallery/tiss-flags.jpg",
+    scribble: "one of 18 flags, and I got to stand for this one",
     caption: "Ethiopia's flag among the 18 countries in the cohort",
     place: "TISS, Mumbai",
     date: "2026",
@@ -346,6 +373,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "image",
     src: "/gallery/rajkot-desk.jpg",
+    scribble: "the international on a local team. they taught me a lot",
     caption: "The pipeline desk: HubSpot open, coffee within reach",
     place: "Rajkot",
     date: "2025",
@@ -390,6 +418,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "image",
     src: "/gallery/table-tennis-trophies.jpg",
+    scribble: "we played every night, then again after breakfast, and skipped lunch",
     caption: "Sports Fiesta 2024 winner, MU Sports Fest 2025 runner-up",
     place: "Marwadi University",
     date: "2024–25",
@@ -399,6 +428,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "video",
     src: "/gallery/video-3.mp4",
+    scribble: "it's India's game, so I wanted to see it from their side",
     poster: "/gallery/video-3-poster.png",
     caption: "Cricket nets: still learning this one",
     chapter: "marwadi",
@@ -458,6 +488,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "image",
     src: "/gallery/rajasthani-attire.jpg",
+    scribble: "a long way from my comfort zone, and enjoying every bit of it",
     caption: "Full Rajasthani attire, sword included",
     place: "Rajasthan",
     chapter: "offclock",
@@ -466,6 +497,7 @@ export const gallery: GalleryItem[] = [
   {
     type: "image",
     src: "/gallery/coffee-friends.jpg",
+    scribble: "our last coffee before everyone flew home. what we'd lived, what worried us, what came next",
     caption: "Coffee + friends + memories",
     chapter: "offclock",
     span: "tall",

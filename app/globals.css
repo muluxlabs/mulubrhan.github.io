@@ -13,15 +13,71 @@
   initial-value: #2f6a4b;
 }
 
+@property --canvas {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3eee5;
+}
+@property --card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #faf7f1;
+}
+
 html {
   --accent: #2f6a4b;
-  transition: --accent 0.6s ease;
+  --canvas: #f3eee5;
+  --card: #faf7f1;
+  --mute: #7b7266;
+  transition:
+    --accent 0.6s ease,
+    --canvas 1.6s ease,
+    --card 1.6s ease;
   scroll-behavior: smooth;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 html[data-lens="business"] {
   --accent: #b04f28;
+}
+
+/* Addis light: html[data-light] follows the real sun over Addis Ababa. */
+html[data-light="dawn"] {
+  --canvas: #e9edef;
+  --card: #f6f8f8;
+  --mute: #6f7072;
+}
+html[data-light="day"] {
+  --canvas: #f7f3ea;
+  --card: #fdfbf6;
+}
+html[data-light="dusk"] {
+  --canvas: #f5dfc3;
+  --card: #fcefdd;
+  --mute: #75654f;
+}
+html[data-light="night"] {
+  --canvas: #e2d3b9;
+  --card: #f0e4ce;
+  --mute: #685c4b;
+}
+html[data-light="night"][data-lens="business"] {
+  --accent: #97401d;
+}
+/* After dark, a lamp over the page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  mix-blend-mode: multiply;
+  background: radial-gradient(ellipse 75% 80% at 50% 30%, transparent 35%, rgba(92, 58, 22, 0.2));
+}
+html[data-light="night"] body::after {
+  opacity: 1;
 }
 
 html[data-lens="builder"] .only-business,
@@ -51,7 +107,7 @@ html[data-lens="business"] .lens-label-business {
 }
 
 body {
-  background: #f3eee5;
+  background: var(--canvas);
   color: #221d17;
   overflow-x: hidden;
   font-feature-settings: "ss01", "cv11";
@@ -102,12 +158,12 @@ html.js [data-reveal].is-in {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3eee5;
+  background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
   background: #d6ccba;
   border-radius: 10px;
-  border: 2px solid #f3eee5;
+  border: 2px solid var(--canvas);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #bfb29c;
@@ -158,4 +214,140 @@ html.js [data-reveal].is-in {
 }
 .print:hover {
   transform: rotate(0deg);
+}
+
+.geez {
+  font-family: var(--font-geez), "Noto Serif Ethiopic", Nyala, Kefa, serif;
+  line-height: 1.2;
+}
+
+/* Handwriting that writes itself */
+.ink-draw path {
+  stroke-dasharray: 1 1.2;
+  animation: ink 0.34s ease-out var(--ink-d, 0ms) both;
+}
+@keyframes ink {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-draw path {
+    animation: none;
+  }
+}
+
+/* The portrait turns over */
+.print-wrap {
+  perspective: 1400px;
+}
+.print-flip {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.print-flip.is-back {
+  transform: rotateY(180deg);
+}
+.print-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.print-back,
+.print-back:hover {
+  transform: rotateY(180deg) rotate(1.5deg);
+}
+
+/* The first cup */
+.coffee-jebena {
+  transform-box: fill-box;
+  transform-origin: 60% 60%;
+  animation: jebena 3.2s ease-in-out both;
+}
+.coffee-stream {
+  stroke-dasharray: 1 2;
+  animation: stream 3.2s linear both;
+}
+.coffee-fill {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cup-fill 1.5s ease-out 1.1s both;
+}
+.coffee-steam {
+  opacity: 0;
+  animation: steam 3.4s ease-in-out 2.6s infinite;
+}
+@keyframes jebena {
+  0% {
+    opacity: 0;
+    transform: translate(22px, -10px) rotate(14deg);
+  }
+  25%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(12px, -6px) rotate(14deg);
+  }
+}
+@keyframes stream {
+  0%,
+  26% {
+    stroke-dashoffset: 1;
+  }
+  35%,
+  72% {
+    stroke-dashoffset: 0;
+  }
+  82%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes cup-fill {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* The ball resting on the footer line */
+.rally-ball {
+  background: radial-gradient(circle at 35% 30%, #fffdf8, #f0d9b4 75%, #d9b987);
+  box-shadow: 0 2px 4px rgba(34, 29, 23, 0.25);
+}
+.group:hover .rally-ball,
+.group:focus-visible .rally-ball {
+  animation: ball-bounce 0.62s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+@keyframes ball-bounce {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-16px);
+  }
 }

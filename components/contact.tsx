@@ -4,6 +4,7 @@ import type React from "react"
 import { useMemo, useRef, useState } from "react"
 import { AlertCircle, ArrowUpRight, Check, Copy, Loader2, Send } from "lucide-react"
 import { links, profile, services } from "@/lib/content"
+import Coffee from "@/components/coffee"
 import { cn } from "@/lib/utils"
 
 type Status = "idle" | "sending" | "sent" | "error"
@@ -176,13 +177,14 @@ export default function Contact() {
         <div data-reveal style={{ "--d": "90ms" } as React.CSSProperties} className="relative rounded-2xl border hairline bg-card p-6 sm:p-8">
           {status === "sent" ? (
             <div className="fade-up flex h-full min-h-[24rem] flex-col items-center justify-center text-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-accent/15 text-accent">
-                <Check className="h-7 w-7" />
-              </span>
+              <Coffee />
               <h3 className="mt-6 font-serif text-3xl text-fg">Message received.</h3>
               <p className="mt-3 max-w-sm text-fg-dim">
                 Thanks, {name.split(" ")[0] || "there"}. I read every message myself and usually reply within one to two
                 working days.
+              </p>
+              <p className="hand mt-5 max-w-xs -rotate-1 text-2xl leading-tight text-accent">
+                That&apos;s abol, the first cup. I&apos;ll bring the second when I reply.
               </p>
               <button
                 type="button"

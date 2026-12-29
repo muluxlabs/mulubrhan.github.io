@@ -1,8 +1,11 @@
 import { links, profile } from "@/lib/content"
+import Rally from "@/components/rally"
 
 export default function Footer() {
   return (
-    <footer className="relative mt-10 overflow-hidden border-t hairline">
+    <footer className="relative mt-10">
+      <Rally />
+      <div className="overflow-hidden border-t hairline">
       <div className="mx-auto max-w-page px-5 pb-10 pt-16 sm:px-8">
         <p className="font-serif text-[clamp(3rem,11vw,10rem)] leading-[0.85] tracking-tight text-fg">
           Mulubrhan
@@ -31,6 +34,7 @@ export default function Footer() {
           </div>
           <p>© {new Date().getFullYear()}</p>
         </div>
+      </div>
       </div>
     </footer>
   )

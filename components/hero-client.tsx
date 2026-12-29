@@ -1,22 +1,42 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { profile, stats } from "@/lib/content"
+import { stats } from "@/lib/content"
+import { ethiopianDate, ethiopianTime, worldTime } from "@/lib/addis"
 
-/** Local time in Addis Ababa: remote clients care about overlap. */
+/** Local time in Addis Ababa: remote clients care about overlap. Tap it for the way home counts. */
 export function LocalClock() {
-  const [time, setTime] = useState<string | null>(null)
+  const [now, setNow] = useState<Date | null>(null)
+  const [local, setLocal] = useState(false)
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone })
-    const tick = () => setTime(fmt.format(new Date()))
+    const tick = () => setNow(new Date())
     tick()
     const id = setInterval(tick, 15_000)
     return () => clearInterval(id)
   }, [])
+  if (!now) return <span>Addis Ababa (UTC+3)</span>
+  const eth = ethiopianDate(now)
   return (
-    <span suppressHydrationWarning>
-      {time ? `${time} in Addis Ababa (UTC+3)` : "Addis Ababa (UTC+3)"}
-    </span>
+    <button
+      type="button"
+      onClick={() => setLocal((v) => !v)}
+      aria-pressed={local}
+      title={local ? "Back to world time" : "See it the Ethiopian way"}
+      className="text-left underline decoration-fg/25 decoration-dotted underline-offset-4 transition-colors hover:text-fg sm:text-right"
+    >
+      {local ? (
+        <span key="eth" className="fade-up block">
+          {ethiopianTime(now)} · {eth.text}
+          <span className="hand mt-1 block text-xl text-accent">
+            yes, we&apos;re {eth.younger === 7 ? "seven" : "eight"} years younger here
+          </span>
+        </span>
+      ) : (
+        <span key="world" className="fade-up block">
+          {worldTime(now)} in Addis Ababa (UTC+3)
+        </span>
+      )}
+    </button>
   )
 }
 

@@ -79,6 +79,12 @@ function Tile({ item, onOpen, index }: { item: GalleryItem; onOpen: () => void; 
         </span>
       )}
 
+      {item.scribble && (
+        <span aria-hidden className="hand absolute right-3 top-3 rotate-2 bg-[#fffdf8]/95 px-2 py-1 text-base text-accent shadow-sm">
+          there&apos;s a note
+        </span>
+      )}
+
       {item.type === "video" && !item.loop && (
         <span className="absolute inset-0 grid place-items-center">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-card/90 text-fg shadow-lg transition-transform duration-300 group-hover:scale-110">
@@ -251,6 +257,7 @@ export default function Gallery() {
                 />
               )}
               <p className="mt-4 max-w-xl text-center text-[15px] text-[#f3eee5]">{cur.caption}</p>
+              {cur.scribble && <p className="hand mt-2 max-w-xl -rotate-1 text-center text-2xl text-[#e8c9a0]">{cur.scribble}</p>}
               {(cur.place || cur.date) && (
                 <p className="mt-1 text-[12px] text-white/55">{[cur.place, cur.date].filter(Boolean).join(" · ")}</p>
               )}

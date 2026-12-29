@@ -1,10 +1,12 @@
 import type React from "react"
-import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
-import { hero, profile } from "@/lib/content"
+import { hero } from "@/lib/content"
 import { L } from "@/components/lens-text"
 import { LensSwitch } from "@/components/lens"
 import { LocalClock, Stats } from "@/components/hero-client"
+import AddisLight from "@/components/addis-light"
+import NameReveal from "@/components/name-reveal"
+import Portrait from "@/components/portrait"
 
 export default function Hero() {
   return (
@@ -12,7 +14,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-page items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:gap-20">
         <div className="flex flex-col">
           <p data-reveal className="hand -rotate-2 text-[2rem] text-accent sm:text-[2.3rem]">
-            hi, I&apos;m {profile.shortName}
+            hi, I&apos;m <NameReveal />
           </p>
 
           <h1
@@ -63,24 +65,12 @@ export default function Hero() {
 
         {/* Portrait as a printed photo */}
         <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="mx-auto w-full max-w-[19rem] lg:max-w-[22rem]">
-        <figure className="print">
-          <div className="relative aspect-[4/5] overflow-hidden bg-canvas-200">
-            <Image
-              src="/images/profile.jpg"
-              alt="Mulubrhan Legesse"
-              fill
-              priority
-              sizes="(max-width: 1024px) 304px, 352px"
-              className="object-cover object-[50%_12%]"
-            />
-          </div>
-          <figcaption className="hand mt-3 text-center text-[1.75rem] text-fg-dim">~ Mulubrhan</figcaption>
-        </figure>
+          <Portrait />
         </div>
       </div>
 
       <div className="relative mx-auto mt-20 max-w-page px-5 sm:px-8">
-        <p data-reveal className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t hairline pt-6 text-[14px] text-fg-dim">
+        <div data-reveal className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t hairline pt-6 text-[14px] text-fg-dim">
           <span className="flex items-baseline gap-3">
             <span className="inline-block h-2 w-2 shrink-0 -translate-y-px rounded-full bg-accent" />
             {hero.now}
@@ -88,7 +78,10 @@ export default function Hero() {
           <span className="text-fg-mute sm:ml-auto">
             <LocalClock />
           </span>
-        </p>
+          <span className="basis-full">
+            <AddisLight />
+          </span>
+        </div>
         <Stats />
       </div>
     </section>

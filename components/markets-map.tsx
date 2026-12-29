@@ -26,7 +26,7 @@ const labelOffset: Record<string, [number, number, "start" | "end"]> = {
 }
 
 const kindLabel: Record<Place["kind"], string> = {
-  home: "Home base",
+  home: "Home & biggest market",
   hq: "Studied & worked",
   market: "Market I sold into",
   visit: "Latest trip",
@@ -88,10 +88,10 @@ export default function MarketsMap() {
             </text>
           ))}
 
-          {/* Remit arcs from the Rajkot office to every market */}
+          {/* Remit arcs from the Rajkot office to all seven markets, home included */}
           <g fill="none" strokeWidth="1.3">
             {places
-              .filter((p) => p.kind === "market")
+              .filter((p) => p.kind === "market" || p.kind === "home")
               .map((p, i) => (
                 <path
                   key={p.id}
