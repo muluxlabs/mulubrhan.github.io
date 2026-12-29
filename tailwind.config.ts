@@ -5,18 +5,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Warm paper background
+        // Warm paper background. Follows the light in Addis (see globals.css)
         canvas: {
-          DEFAULT: "#f3eee5",
-          200: "#e9e2d5",
-          300: "#ddd4c4",
+          DEFAULT: "color-mix(in srgb, var(--canvas) calc(<alpha-value> * 100%), transparent)",
+          200: "color-mix(in srgb, var(--canvas) 94%, #6b4a1e)",
+          300: "color-mix(in srgb, var(--canvas) 86%, #6b4a1e)",
         },
-        card: "#faf7f1",
+        card: "color-mix(in srgb, var(--card) calc(<alpha-value> * 100%), transparent)",
         // Ink text
         fg: {
           DEFAULT: "#221d17",
           dim: "#544c42",
-          mute: "#8a8174",
+          mute: "var(--mute)",
         },
         // Lens accent: morphs between builder (forest green) and business (terracotta).
         accent: "color-mix(in srgb, var(--accent) calc(<alpha-value> * 100%), transparent)",
